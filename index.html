@@ -1,556 +1,2180 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penjana OPR Sekolah Pro - One Page Report</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-        }
+<meta charset="utf-8">
+<title>Pengurusan OPR Unit Gerko — Digital Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --bg-deep: #050814;
+  --bg-surface: rgba(13, 21, 42, 0.75);
+  --bg-card: rgba(17, 27, 54, 0.68);
+  --bg-card-hover: rgba(24, 38, 74, 0.85);
+  --bg-input: rgba(8, 13, 28, 0.8);
+  --ink: #f1f5f9;
+  --mute: #94a3b8;
+  --line: rgba(56, 189, 248, 0.18);
+  --line-bright: rgba(56, 189, 248, 0.45);
+  --cyan: #06b6d4;
+  --cyan-glow: rgba(6, 182, 212, 0.35);
+  --indigo: #6366f1;
+  --b: #38bdf8;
+  --k: #10b981;
+  --s: #f59e0b;
+  --danger: #f43f5e;
+  --theme-bg-1: #050814;
+  --theme-bg-2: #091024;
+  --theme-glow-1: rgba(6, 182, 212, 0.18);
+  --theme-glow-2: rgba(99, 102, 241, 0.20);
+  --theme-glow-3: rgba(16, 185, 129, 0.10);
+  --theme-grid: rgba(56, 189, 248, 0.055);
+  --theme-accent: #38bdf8;
+  /* Corak Batik Bunga Kerawang & Grid Digital - Siber Biru/Indigo */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M40 8c6 12 6 20 0 32-6-12-6-20 0-32zm0 64c6-12 6-20 0-32-6 12-6 20 0 32zM8 40c12-6 20-6 32 0-12 6-20 6-32 0zm64 0c-12-6-20-6-32 0 12 6 20 6 32 0z'/%3E%3Cpath d='M18 18c10 4 16 10 22 22-12-6-18-12-22-22zm44 44c-10-4-16-10-22-22 12 6 18 12 22 22zm0-44c-4 10-10 16-22 22 6-12 12-18 22-22zM18 62c4-10 10-16 22-22-6 12-12 18-22 22z' stroke='%23818cf8' stroke-opacity='0.13'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='80' cy='0' r='8'/%3E%3Ccircle cx='0' cy='80' r='8'/%3E%3Ccircle cx='80' cy='80' r='8'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='1.8' fill='%2338bdf8' fill-opacity='0.3'/%3E%3C/svg%3E");
+  --pattern-size: 80px 80px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
 
-        /* Saiz Kertas A4 Standard untuk Pratonton & Cetakan */
-        .a4-sheet {
-            width: 210mm;
-            min-height: 297mm;
-            max-height: 297mm;
-            background: white;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            margin: 0 auto;
-            padding: 10mm 13mm;
-            box-sizing: border-box;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+/* Tema Latar Belakang & Corak Batik Digital Dinamik Mengikut Kategori Unit Gerko */
+body[data-kat="b"] {
+  --theme-bg-1: #04091a;
+  --theme-bg-2: #081533;
+  --theme-glow-1: rgba(56, 189, 248, 0.24);
+  --theme-glow-2: rgba(37, 99, 235, 0.24);
+  --theme-glow-3: rgba(14, 165, 233, 0.14);
+  --theme-grid: rgba(56, 189, 248, 0.07);
+  --theme-accent: #38bdf8;
+  --line: rgba(56, 189, 248, 0.22);
+  --line-bright: rgba(56, 189, 248, 0.50);
+  --cyan-glow: rgba(56, 189, 248, 0.40);
+  /* Corak Batik Kawung & Litar Digital - Biru */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.15' stroke-width='1.1'%3E%3Cpath d='M38 4c9 11 9 23 0 34-9-11-9-23 0-34zm0 68c9-11 9-23 0-34-9 11-9 23 0 34zM4 38c11-9 23-9 34 0-11 9-23 9-34 0zm68 0c-11-9-23-9-34 0 11 9 23 9 34 0z'/%3E%3Cpath d='M0 0l14 14m62-14L62 14M0 76l14-14m62 14L62 62' stroke-opacity='0.18'/%3E%3Ccircle cx='38' cy='38' r='4'/%3E%3C/g%3E%3Ccircle cx='38' cy='21' r='1.5' fill='%2338bdf8' fill-opacity='0.32'/%3E%3Ccircle cx='38' cy='55' r='1.5' fill='%2338bdf8' fill-opacity='0.32'/%3E%3Ccircle cx='21' cy='38' r='1.5' fill='%2338bdf8' fill-opacity='0.32'/%3E%3Ccircle cx='55' cy='38' r='1.5' fill='%2338bdf8' fill-opacity='0.32'/%3E%3C/svg%3E");
+  --pattern-size: 76px 76px;
+}
 
-        /* Tetapan Khas Semasa Cetak / Simpan PDF */
-        @media print {
-            @page {
-                size: A4 portrait;
-                margin: 0;
-            }
-            body {
-                background: none;
-                margin: 0;
-                padding: 0;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-container {
-                width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                display: block !important;
-            }
-            .a4-sheet {
-                box-shadow: none;
-                margin: 0;
-                width: 210mm;
-                height: 297mm;
-                page-break-after: avoid;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-        }
+body[data-kat="k"] {
+  --theme-bg-1: #03120e;
+  --theme-bg-2: #06211a;
+  --theme-glow-1: rgba(16, 185, 129, 0.24);
+  --theme-glow-2: rgba(20, 184, 166, 0.22);
+  --theme-glow-3: rgba(52, 211, 153, 0.14);
+  --theme-grid: rgba(16, 185, 129, 0.07);
+  --theme-accent: #34d399;
+  --line: rgba(16, 185, 129, 0.22);
+  --line-bright: rgba(16, 185, 129, 0.50);
+  --cyan-glow: rgba(16, 185, 129, 0.40);
+  /* Corak Batik Bunga Tampuk Manggis & Heksagon - Hijau Zamrud */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%2310b981' stroke-opacity='0.15' stroke-width='1.1'%3E%3Cpolygon points='42,4 76,23 76,61 42,80 8,61 8,23' stroke-opacity='0.10'/%3E%3Cpath d='M42 14c7 10 7 18 0 28-7-10-7-18 0-28zm0 56c7-10 7-18 0-28-7 10-7 18 0 28zM14 42c10-7 18-7 28 0-10 7-18 7-28 0zm56 0c-10-7-18-7-28 0 10 7 18 7 28 0z'/%3E%3Cpath d='M22 22c9 3 15 9 20 20-11-5-17-11-20-20zm40 40c-9-3-15-9-20-20 11 5 17 11 20 20zm0-40c-3 9-9 15-20 20 5-11 11-17 20-20zM22 62c3-9 9-15 20-20-5 11-11 17-20 20z'/%3E%3Ccircle cx='42' cy='42' r='4.5'/%3E%3C/g%3E%3Ccircle cx='42' cy='42' r='1.8' fill='%2334d399' fill-opacity='0.34'/%3E%3C/svg%3E");
+  --pattern-size: 84px 84px;
+}
 
-        /* Pemangkasan Gambar Kemas (4 Gambar) */
-        .photo-box-4 {
-            width: 100%;
-            height: 155px;
-            background-color: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border-radius: 6px;
-        }
+body[data-kat="s"] {
+  --theme-bg-1: #140a04;
+  --theme-bg-2: #241207;
+  --theme-glow-1: rgba(245, 158, 11, 0.24);
+  --theme-glow-2: rgba(234, 88, 12, 0.22);
+  --theme-glow-3: rgba(251, 191, 36, 0.14);
+  --theme-grid: rgba(245, 158, 11, 0.07);
+  --theme-accent: #fbbf24;
+  --line: rgba(245, 158, 11, 0.22);
+  --line-bright: rgba(245, 158, 11, 0.50);
+  --cyan-glow: rgba(245, 158, 11, 0.40);
+  /* Corak Batik Parang & Pucuk Rebung Dinamik - Emas/Jingga */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-opacity='0.15' stroke-width='1.15'%3E%3Cpath d='M-18 18L18-18M0 72L72 0M54 90L90 54' stroke-opacity='0.11'/%3E%3Cpath d='M36 8c6 10 6 18 0 28-6-10-6-18 0-28zm0 56c6-10 6-18 0-28-6 10-6 18 0 28zM8 36c10-6 18-6 28 0-10 6-18 6-28 0zm56 0c-10-6-18-6-28 0 10 6 18 6 28 0z'/%3E%3Cpath d='M16 16l8 8m24 24l8 8m0-40l-8 8M24 48l-8 8' stroke='%23fbbf24' stroke-opacity='0.22'/%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='1.5' fill='%23fbbf24' fill-opacity='0.35'/%3E%3C/svg%3E");
+  --pattern-size: 72px 72px;
+}
 
-        /* Pemangkasan Gambar Kemas (6 Gambar) */
-        .photo-box-6 {
-            width: 100%;
-            height: 112px;
-            background-color: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border-radius: 6px;
-        }
+* { box-sizing: border-box; }
 
-        .photo-box-4 img, .photo-box-6 img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-    </style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--theme-bg-1);
+  color: var(--ink);
+  font: 15px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.45s ease;
+}
+
+/* Latar Belakang Digital: Grid Siber & Cahaya Nebula Dinamik */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 15%, var(--theme-glow-1), transparent 45%),
+    radial-gradient(circle at 85% 20%, var(--theme-glow-2), transparent 48%),
+    radial-gradient(circle at 50% 90%, var(--theme-glow-3), transparent 52%),
+    linear-gradient(180deg, var(--theme-bg-1) 0%, var(--theme-bg-2) 100%);
+  transition: background 0.45s ease;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--theme-pattern);
+  background-size: var(--pattern-size);
+  mask-image: radial-gradient(ellipse at center, black 52%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 52%, transparent 95%);
+  transition: opacity 0.35s ease;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 18px 56px;
+}
+
+/* Header Digital */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line-bright);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--theme-pattern);
+  background-size: var(--pattern-size);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-logo-box {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid var(--theme-accent);
+  box-shadow: 0 0 20px var(--cyan-glow);
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.hero-logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.logo-btn {
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--ink);
+  border: 1px solid var(--line-bright);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.logo-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.unit-logo-mini {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: #ffffff;
+  padding: 2px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.unit-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.unit-left span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opr-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.opr-unit-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 3px;
+  object-fit: contain;
+  border: 1.5px solid var(--c, var(--theme-accent));
+  flex-shrink: 0;
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-height: 56vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.logo-item {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-preview-sq {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #64748b;
+  text-align: center;
+}
+
+.logo-preview-sq img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.a4-logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.a4-logo-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  object-fit: contain;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-accent);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--line-bright);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  transition: all 0.35s ease;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--theme-accent);
+  box-shadow: 0 0 8px var(--theme-accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+  background: linear-gradient(135deg, #ffffff 30%, var(--theme-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  color: var(--mute);
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 275px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 820px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* Panel Sisi Glassmorphism */
+.side {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  align-self: start;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.grp {
+  margin: 14px 8px 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grp.b { color: var(--b); }
+.grp.k { color: var(--k); }
+.grp.s { color: var(--s); }
+
+.unit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 11px;
+  margin-bottom: 3px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.unit:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line);
+  transform: translateX(2px);
+}
+
+.unit[aria-pressed="true"] {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+  border-color: var(--line-bright);
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+}
+
+.unit.b[aria-pressed="true"] { border-left: 3px solid var(--b); }
+.unit.k[aria-pressed="true"] { border-left: 3px solid var(--k); }
+.unit.s[aria-pressed="true"] { border-left: 3px solid var(--s); }
+
+.unit span:first-child { color: var(--ink); }
+
+.n {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--mute);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.unit[aria-pressed="true"] .n {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--line-bright);
+}
+
+/* Tab & Bar Atas */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  background: var(--bg-surface);
+  color: var(--mute);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(12px);
+}
+
+.tab:hover {
+  color: var(--ink);
+  border-color: var(--line-bright);
+}
+
+.tab[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--theme-accent), #4f46e5);
+  color: #ffffff;
+  border-color: var(--line-bright);
+  box-shadow: 0 4px 20px var(--cyan-glow);
+}
+
+.bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.bar h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+button.p {
+  background: linear-gradient(135deg, var(--theme-accent) 0%, #3b82f6 100%);
+  color: #030712;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--cyan-glow);
+  transition: all 0.2s ease;
+}
+
+button.p:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 25px var(--cyan-glow);
+  filter: brightness(1.08);
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+/* Borang Input Digital */
+form {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line-bright);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  display: none;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.65);
+}
+
+form.on { display: grid; }
+form .w { grid-column: 1 / -1; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  gap: 5px;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg-input);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  padding: 9px 11px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+  outline: none;
+}
+
+@media (max-width: 540px) {
+  form { grid-template-columns: 1fr; }
+}
+
+/* Bahagian Muat Naik Gambar (4-6 Keping) */
+.photo-upload-box {
+  background: rgba(8, 13, 28, 0.65);
+  border: 1px dashed var(--line-bright);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.photo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.photo-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.photo-count.ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.photo-previews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .photo-previews { grid-template-columns: repeat(2, 1fr); }
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-bright);
+  background: #020617;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fda4af;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb button:hover {
+  background: #f43f5e;
+  color: #ffffff;
+}
+
+.fit-cover .thumb img,
+.fit-cover .opr-photo-frame img,
+.fit-cover .a4-photo-frame img {
+  object-fit: cover;
+}
+
+.fit-contain .thumb img,
+.fit-contain .opr-photo-frame img,
+.fit-contain .a4-photo-frame img {
+  object-fit: contain;
+}
+
+/* Kad Laporan OPR */
+.opr {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  transition: all 0.22s ease;
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+.opr:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--line-bright);
+  transform: translateY(-2px);
+}
+
+.opr.b { --c: var(--b); }
+.opr.k { --c: var(--k); }
+.opr.s { --c: var(--s); }
+
+.opr h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.meta {
+  color: var(--mute);
+  font-size: 0.84rem;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.opr p {
+  margin: 10px 0 0;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+/* Grid 3 Petak Berasingan untuk Kekuatan, Kekangan & Cadangan */
+.kkc-form-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .kkc-form-grid { grid-template-columns: 1fr; }
+}
+
+.kkc-field {
+  background: rgba(8, 13, 28, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.kkc-field.str { border-top: 3px solid #10b981; }
+.kkc-field.weak { border-top: 3px solid #f43f5e; }
+.kkc-field.imp { border-top: 3px solid #38bdf8; }
+
+.kkc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 680px) {
+  .kkc-cards { grid-template-columns: 1fr; }
+}
+
+.kkc-card {
+  background: rgba(8, 13, 28, 0.52);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 0.86rem;
+}
+
+.kkc-card.str { border-left: 3px solid #10b981; }
+.kkc-card.weak { border-left: 3px solid #f43f5e; }
+.kkc-card.imp { border-left: 3px solid #38bdf8; }
+
+.kkc-card strong {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.kkc-card.str strong { color: #34d399; }
+.kkc-card.weak strong { color: #fda4af; }
+.kkc-card.imp strong { color: #7dd3fc; }
+
+/* Galeri Gambar Dalam Kad OPR dengan Bingkai Bercorak */
+.opr-gallery {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.opr-gallery.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.opr-gallery.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 560px) {
+  .opr-gallery.cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+.opr-photo-frame {
+  position: relative;
+  padding: 7px;
+  border-radius: 11px;
+  background-color: rgba(8, 13, 28, 0.88);
+  background-image: var(--theme-pattern);
+  background-size: 46px 46px;
+  border: 1.5px solid var(--c, var(--theme-accent));
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.opr-photo-frame::before,
+.opr-photo-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--c, var(--theme-accent));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.opr-photo-frame::before {
+  top: 3px;
+  left: 3px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 6px;
+}
+
+.opr-photo-frame::after {
+  bottom: 3px;
+  right: 3px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 6px;
+}
+
+.opr-photo-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: rgba(2, 6, 23, 0.72);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: block;
+}
+
+.opr-actions {
+  float: right;
+  display: flex;
+  gap: 6px;
+  margin-left: 8px;
+}
+
+.btn-act {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-act:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #fff;
+}
+
+.btn-print-sm {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #6ee7b7;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-print-sm:hover {
+  background: rgba(16, 185, 129, 0.28);
+  color: #fff;
+}
+
+.opr .x, button.x {
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: #fda4af;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.opr .x:hover, button.x:hover {
+  background: rgba(244, 63, 94, 0.25);
+  color: #fff;
+}
+
+.empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--line-bright);
+  border-radius: 14px;
+  padding: 34px 20px;
+  text-align: center;
+  color: var(--mute);
+}
+
+.ov { overflow-x: auto; }
+
+/* Statistik Rumah Sukan 1M1S */
+.rm {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 540px) {
+  .rm { grid-template-columns: repeat(2, 1fr); }
+}
+
+.rm div {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--mute);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rm b {
+  display: block;
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.55rem;
+  color: var(--theme-accent);
+  text-shadow: 0 0 14px var(--cyan-glow);
+}
+
+/* Jadual 1M1S */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--theme-accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Modal Pratonton Cetakan OPR Rasmi A4 */
+.print-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(10px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.print-modal.on {
+  display: flex;
+}
+
+.print-toolbar {
+  width: 100%;
+  max-width: 210mm;
+  background: #0f172a;
+  border: 1px solid var(--line-bright);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.print-toolbar input {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  min-width: 220px;
+}
+
+.a4-paper {
+  --print-color: #1d4ed8;
+  --print-color-2: #0284c7;
+  --print-soft: #eff6ff;
+  --print-tint: rgba(29, 78, 216, 0.14);
+  --print-tint-strong: #dbeafe;
+  --print-border: #93c5fd;
+  --print-pattern: none;
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  background-color: var(--print-soft);
+  background-image:
+    radial-gradient(circle at 0% 0%, var(--print-tint) 0%, transparent 42%),
+    radial-gradient(circle at 100% 100%, var(--print-tint) 0%, transparent 46%),
+    var(--print-pattern);
+  background-size: auto, auto, 64px 64px;
+  color: #0f172a;
+  padding: 7mm 10mm;
+  border-radius: 6px;
+  border: 2px solid var(--print-color);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.a4-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.a4-header {
+  background: linear-gradient(135deg, var(--print-color) 0%, var(--print-color-2) 100%);
+  color: #ffffff;
+  border-bottom: 2.5px solid var(--print-border);
+  padding: 7px 12px;
+  margin: 0;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 3px 10px var(--print-tint);
+}
+
+.a4-header h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.a4-header p {
+  margin: 2px 0 0;
+  font-size: 0.71rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.a4-badge {
+  background: #ffffff;
+  color: var(--print-color);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.74rem;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.a4-table td {
+  border: 1px solid var(--print-border);
+  padding: 3.5px 7px;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.a4-table td.lbl {
+  background: var(--print-tint-strong);
+  font-weight: 700;
+  width: 19%;
+  color: var(--print-color);
+}
+
+.a4-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0;
+}
+
+.a4-two-col .a4-box {
+  margin-bottom: 0;
+}
+
+.a4-box {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--print-border);
+  border-top: 2.5px solid var(--print-color);
+  border-radius: 5px;
+  padding: 5px 8px;
+  margin: 0;
+}
+
+.a4-box h4 {
+  margin: 0 0 2px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--print-color);
+  letter-spacing: 0.03em;
+}
+
+.a4-box p {
+  margin: 0;
+  font-size: 0.73rem;
+  line-height: 1.32;
+  color: #1e293b;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.a4-kkc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+}
+
+.a4-kkc-grid .a4-box {
+  margin-bottom: 0;
+}
+
+.a4-kkc-grid .a4-box.str { border-top-color: #059669; }
+.a4-kkc-grid .a4-box.weak { border-top-color: #e11d48; }
+.a4-kkc-grid .a4-box.imp { border-top-color: #0284c7; }
+
+.a4-gallery-box {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.a4-photos {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.a4-photos.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.a4-photos.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.a4-photo-frame {
+  position: relative;
+  padding: 4px;
+  border-radius: 6px;
+  background-color: var(--print-soft);
+  background-image: var(--print-pattern);
+  background-size: 40px 40px;
+  border: 1.5px solid var(--print-color);
+  box-shadow: inset 0 0 0 1px var(--print-border);
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.a4-photo-frame::before,
+.a4-photo-frame::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--print-color);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.a4-photo-frame::before {
+  top: 2px;
+  left: 2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.a4-photo-frame::after {
+  bottom: 2px;
+  right: 2px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.a4-photo-frame img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: #ffffff;
+  border-radius: 3px;
+  border: 1px solid var(--print-border);
+  display: block;
+}
+
+.a4-sign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--print-border);
+  border-radius: 5px;
+  padding: 6px 11px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.a4-line {
+  border-bottom: 1px dotted var(--print-color);
+  height: 22px;
+  margin-bottom: 3px;
+}
+
+@media (max-width: 840px) {
+  .a4-paper { width: 100%; min-height: auto; padding: 14px; }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0 !important;
+  }
+  html, body {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body::before, body::after, .wrap, #logoModal { display: none !important; }
+  .print-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    display: block !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  .print-toolbar { display: none !important; }
+  .a4-paper {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 6mm 9mm !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    page-break-after: avoid !important;
+    page-break-before: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .a4-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+  }
+  .a4-gallery-box {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: 108mm !important;
+    overflow: hidden !important;
+  }
+}
+</style>
 </head>
-<body class="text-slate-800">
+<body data-kat="all">
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-brand">
+      <div class="hero-logo-box" id="heroSchoolLogoBox" hidden>
+        <img id="heroSchoolLogoImg" src="" alt="Logo Sekolah">
+      </div>
+      <div>
+        <div class="badge"><span class="dot"></span> <span id="sysBadge">DIGITAL GERKO SYSTEM</span></div>
+        <h1 id="heroTitle">Pengurusan OPR Unit Gerko</h1>
+        <p class="sub">Platform dokumentasi Laporan Satu Halaman (OPR) &amp; rekod 1 Murid 1 Sukan secara digital.</p>
+      </div>
+    </div>
+    <div>
+      <button type="button" class="logo-btn" id="openLogoMgr">Tetapan Logo Sekolah &amp; Unit</button>
+    </div>
+  </header>
 
-    <!-- Bar Navigasi Atas (Tidak Dicetak) -->
-    <header class="no-print bg-slate-900 text-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-                <div class="bg-blue-600 px-2.5 py-1.5 rounded-lg font-extrabold text-sm tracking-wider">OPR PRO</div>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg leading-tight">Sistem Penjana OPR Sekolah</h1>
-                    <p class="text-xs text-slate-400">Sokongan 4 / 6 Gambar & QR Code Google Drive</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <button onclick="resetForm()" class="px-3 py-2 text-xs sm:text-sm bg-slate-700 hover:bg-slate-600 rounded-lg font-medium transition">
-                    Set Semula
-                </button>
-                <button onclick="window.print()" class="px-4 py-2 text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold shadow flex items-center gap-2 transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                    </svg>
-                    Cetak / Simpan PDF
-                </button>
-            </div>
+  <div class="grid">
+    <nav class="side" id="side" aria-label="Senarai unit"></nav>
+    <main>
+      <div class="tabs">
+        <button class="tab" id="t1" aria-pressed="true">Laporan OPR</button>
+        <button class="tab" id="t2" aria-pressed="false">1 Murid 1 Sukan</button>
+      </div>
+
+      <div id="vo">
+        <div class="bar">
+          <h2 id="tt">Semua unit</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-print-sm" id="printAll" style="padding:9px 14px;font-size:0.88rem">Cetak OPR Terkini</button>
+            <button class="p" id="add">+ Tambah OPR</button>
+          </div>
         </div>
-    </header>
 
-    <!-- Kandungan Utama -->
-    <main class="max-w-7xl mx-auto p-4 lg:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
-
-        <!-- BAHAGIAN KIRI: BORANG INPUT (Tidak Dicetak) -->
-        <section class="no-print xl:col-span-5 bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4 h-fit">
-            <div class="border-b pb-3 flex justify-between items-center">
-                <h2 class="font-bold text-slate-800 text-base">1. Tetapan & Maklumat Laporan</h2>
-                <span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full font-medium">Auto-Simpan</span>
+        <form id="f">
+          <div class="w" style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px">
+            <strong id="formTitle" style="color:var(--theme-accent);font-size:0.95rem">Tambah Laporan OPR Baharu</strong>
+            <span id="editHint" class="meta"></span>
+          </div>
+          <label>Unit<select id="u" required></select></label>
+          <label>Tarikh<input type="date" id="d" required></label>
+          <label class="w">Tajuk aktiviti<input id="t" required maxlength="120" placeholder="Contoh: Perjumpaan Mingguan & Latihan Kawad"></label>
+          <label>Tempat<input id="p" maxlength="80" placeholder="Contoh: Dewan Terbuka Sekolah"></label>
+          <label>Rumah sukan
+            <select id="r">
+              <option value="">Tiada</option>
+              <option>Sibuan</option>
+              <option>Mataking</option>
+              <option>Mabul</option>
+              <option>Bohey Dulang</option>
+            </select>
+          </label>
+          <label>Bilangan murid hadir<input type="number" id="h" min="0" placeholder="0"></label>
+          <label>Guru penasihat<input id="g" maxlength="80" placeholder="Nama guru penasihat"></label>
+          <label class="w">Objektif dan ringkasan<textarea id="o" rows="3" maxlength="400" placeholder="Nyatakan objektif utama dan ringkasan pelaksanaan aktiviti..."></textarea></label>
+          <label class="w">Pencapaian dan impak program<textarea id="impak" rows="2" maxlength="350" placeholder="Nyatakan pencapaian murid/unit serta impak positif program..."></textarea></label>
+          <div class="kkc-form-grid">
+            <div class="kkc-field str">
+              <label>Kekuatan Program<textarea id="kekuatan" rows="3" maxlength="250" placeholder="Nyatakan kekuatan utama aktiviti..."></textarea></label>
             </div>
-
-            <!-- Warna Tema & Susun Atur Gambar -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Tema Warna</label>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="setTheme('#1e3a8a')" class="w-6 h-6 rounded-full bg-blue-900 border-2 border-white ring-2 ring-slate-300"></button>
-                        <button type="button" onclick="setTheme('#065f46')" class="w-6 h-6 rounded-full bg-emerald-800 border-2 border-white ring-2 ring-slate-300"></button>
-                        <button type="button" onclick="setTheme('#7f1d1d')" class="w-6 h-6 rounded-full bg-red-900 border-2 border-white ring-2 ring-slate-300"></button>
-                        <button type="button" onclick="setTheme('#4c1d95')" class="w-6 h-6 rounded-full bg-violet-900 border-2 border-white ring-2 ring-slate-300"></button>
-                        <button type="button" onclick="setTheme('#1e293b')" class="w-6 h-6 rounded-full bg-slate-800 border-2 border-white ring-2 ring-slate-300"></button>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Susun Atur Gambar</label>
-                    <div class="flex gap-2">
-                        <button type="button" id="btnLayout4" onclick="setPhotoLayout(4)" class="flex-1 py-1 px-2 text-xs font-bold rounded bg-blue-600 text-white transition">4 Gambar</button>
-                        <button type="button" id="btnLayout6" onclick="setPhotoLayout(6)" class="flex-1 py-1 px-2 text-xs font-bold rounded bg-slate-200 text-slate-700 transition">6 Gambar</button>
-                    </div>
-                </div>
+            <div class="kkc-field weak">
+              <label>Kekangan / Cabaran<textarea id="kekangan" rows="3" maxlength="250" placeholder="Nyatakan kekangan atau masalah yang dihadapi..."></textarea></label>
             </div>
-
-            <!-- Logo Sekolah -->
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Logo Sekolah (Pilihan)</label>
-                <input type="file" accept="image/*" onchange="uploadLogo(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            <div class="kkc-field imp">
+              <label>Cadangan Penambahbaikan<textarea id="cadangan" rows="3" maxlength="250" placeholder="Nyatakan cadangan penambahbaikan akan datang..."></textarea></label>
             </div>
+          </div>
+          <label class="w">Kewangan program (jika berkaitan)<input id="kew" maxlength="160" placeholder="Contoh: Peruntukan BKK RM250.00 / Tiada kos terlibat"></label>
 
-            <!-- Nama Sekolah & Kod -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Sekolah</label>
-                    <input type="text" id="inSchoolName" oninput="updatePreview()" placeholder="Contoh: SK TAMAN INDAH" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kod Sekolah</label>
-                    <input type="text" id="inSchoolCode" oninput="updatePreview()" placeholder="Contoh: XBA1234" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
+          <div class="w photo-upload-box">
+            <div class="photo-header">
+              <label style="margin:0">Gambar Dokumentasi Aktiviti (Wajib 4 hingga 6 keping)</label>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <select id="imgFitMode" aria-label="Mod Saiz Gambar" style="padding:3px 8px;font-size:0.76rem;border-radius:6px">
+                  <option value="cover" selected>Penuhi Saiz Kotak</option>
+                  <option value="contain">Paparan Penuh (Asal)</option>
+                </select>
+                <span id="photoCount" class="photo-count">0 / 6 gambar (Min 4)</span>
+              </div>
             </div>
+            <input type="file" id="imgs" accept="image/*" multiple>
+            <div id="photoPreviews" class="photo-previews"></div>
+            <div id="photoErr" class="form-err" role="alert"></div>
+          </div>
 
-            <!-- Tajuk Program -->
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Program / Aktiviti</label>
-                <input type="text" id="inProgram" oninput="updatePreview()" placeholder="Contoh: KEJOHANAN SUKAN TAHUNAN KALI KE-15" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
+          <div class="w" style="display:flex;gap:10px;align-items:center">
+            <button class="p" type="submit" id="saveBtn">Simpan OPR</button>
+            <button type="button" id="c" class="x" style="float:none;padding:9px 14px">Batal</button>
+          </div>
+        </form>
 
-            <!-- Anjuran & Sasaran -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Unit / Anjuran</label>
-                    <input type="text" id="inOrganizer" oninput="updatePreview()" placeholder="Contoh: Unit Kokurikulum" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sasaran / Kehadiran</label>
-                    <input type="text" id="inTarget" oninput="updatePreview()" placeholder="Contoh: Semua Murid & Guru (450 Orang)" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-            </div>
+        <div id="list" class="ov"></div>
+      </div>
 
-            <!-- Tarikh, Masa & Tempat -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tarikh</label>
-                    <input type="text" id="inDate" oninput="updatePreview()" placeholder="12 Disember 2026" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Masa</label>
-                    <input type="text" id="inTime" oninput="updatePreview()" placeholder="8.00 Pagi - 1.00 Petang" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tempat</label>
-                    <input type="text" id="inVenue" oninput="updatePreview()" placeholder="Padang Sekolah" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-            </div>
-
-            <!-- Objektif -->
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Objektif Program</label>
-                <textarea id="inObjective" rows="3" oninput="updatePreview()" placeholder="1. Mencungkil bakat sukan dalam kalangan murid.&#10;2. Memupuk semangat kesukanan dan kerjasama berpasukan." class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
-            </div>
-
-            <!-- Ringkasan Aktiviti -->
-            <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Ringkasan Aktiviti / Impak</label>
-                <textarea id="inSummary" rows="3" oninput="updatePreview()" placeholder="Program dimulakan dengan perbarisan lintas hormat rumah sukan, diikuti acara balapan dan penyampaian hadiah. Majlis berjalan lancar." class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
-            </div>
-
-            <!-- Muat Naik Gambar (Dinamik 4 atau 6) -->
-            <div class="border-t pt-3">
-                <label class="block text-xs font-semibold text-slate-600 uppercase mb-2">Muat Naik Gambar Aktiviti</label>
-                <div class="grid grid-cols-2 gap-3" id="photoInputsContainer">
-                    <div>
-                        <span class="text-xs text-slate-500 block mb-1">Gambar 1</span>
-                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 1)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-500 block mb-1">Gambar 2</span>
-                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 2)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-500 block mb-1">Gambar 3</span>
-                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 3)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-500 block mb-1">Gambar 4</span>
-                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 4)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
-                    </div>
-                    <div id="inputWrap5" class="hidden">
-                        <span class="text-xs text-slate-500 block mb-1">Gambar 5</span>
-                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 5)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
-                    </div>
-                    <div id="inputWrap6" class="hidden">
-                        <span class="text-xs text-slate-500 block mb-1">Gambar 6</span>
-                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 6)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pautan Google Drive / QR Code -->
-            <div class="border-t pt-3 bg-amber-50/60 p-3 rounded-lg border border-amber-200">
-                <label class="block text-xs font-bold text-amber-900 uppercase mb-1">Pautan Google Drive / Video (Jana QR Code)</label>
-                <input type="url" id="inQrUrl" oninput="generateQR()" placeholder="Tampal pautan https://drive.google.com/... di sini" class="w-full px-3 py-2 text-sm border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none bg-white">
-                <input type="text" id="inQrLabel" oninput="updatePreview()" placeholder="Label QR (Contoh: Imbas untuk gambar penuh)" class="w-full mt-2 px-3 py-1.5 text-xs border border-amber-200 rounded-lg outline-none bg-white">
-            </div>
-
-            <!-- Disediakan & Disahkan Oleh -->
-            <div class="border-t pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Disediakan Oleh (Nama & Jawatan)</label>
-                    <input type="text" id="inPreparedBy" oninput="updatePreview()" placeholder="Ahmad bin Ali (Setiausaha Sukan)" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Disahkan Oleh (Nama & Jawatan)</label>
-                    <input type="text" id="inVerifiedBy" oninput="updatePreview()" placeholder="Siti binti Abu (Guru Besar)" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-            </div>
-        </section>
-
-        <!-- BAHAGIAN KANAN: PRATONTON A4 (Dicetak) -->
-        <section class="xl:col-span-7 print-container overflow-x-auto pb-8">
-            <div class="no-print mb-2 flex items-center justify-between text-xs text-slate-500 px-1">
-                <span>Pratonton Langsung Saiz A4 (1 Muka Surat)</span>
-                <span>Tip: Pilih <strong>Save as PDF</strong> semasa mencetak</span>
-            </div>
-
-            <!-- KERTAS A4 -->
-            <div id="a4Document" class="a4-sheet border border-slate-300">
-                
-                <!-- ATAS: Header Sekolah -->
-                <div>
-                    <div id="docHeader" style="background-color: #1e3a8a;" class="text-white p-3.5 rounded-lg flex items-center justify-between gap-4">
-                        <div class="flex items-center gap-3">
-                            <div id="logoContainer" class="hidden w-14 h-14 bg-white rounded-lg p-1 flex-shrink-0 flex items-center justify-center">
-                                <img id="outLogo" src="" alt="Logo" class="max-h-full max-w-full object-contain">
-                            </div>
-                            <div>
-                                <p class="text-[10px] uppercase tracking-widest opacity-85 font-semibold">Laporan Dokumentasi Bergambar (OPR)</p>
-                                <h1 id="outSchoolName" class="text-lg font-extrabold uppercase tracking-wide leading-snug">NAMA SEKOLAH ANDA</h1>
-                                <p id="outSchoolCode" class="text-xs opacity-90 font-medium">KOD SEKOLAH: XBA0000</p>
-                            </div>
-                        </div>
-                        <div class="text-right hidden sm:block">
-                            <span class="bg-white/20 px-3 py-1 rounded text-[11px] font-bold tracking-wider uppercase">ONE PAGE REPORT</span>
-                        </div>
-                    </div>
-
-                    <!-- Tajuk Program -->
-                    <div class="mt-2.5 bg-slate-100 border-l-4 border-blue-900 p-2 rounded-r-lg" id="programBanner">
-                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Nama Program / Aktiviti</span>
-                        <h2 id="outProgram" class="text-sm font-extrabold text-slate-900 uppercase">TAJUK PROGRAM AKAN DIPAPARKAN DI SINI</h2>
-                    </div>
-
-                    <!-- Jadual Butiran Program -->
-                    <table class="w-full mt-2.5 text-xs border-collapse border border-slate-300">
-                        <tbody>
-                            <tr>
-                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 w-1/6 text-slate-700">TARIKH</td>
-                                <td id="outDate" class="border border-slate-300 px-2 py-1 w-2/6">-</td>
-                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 w-1/6 text-slate-700">ANJURAN</td>
-                                <td id="outOrganizer" class="border border-slate-300 px-2 py-1 w-2/6">-</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 text-slate-700">MASA</td>
-                                <td id="outTime" class="border border-slate-300 px-2 py-1">-</td>
-                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 text-slate-700">SASARAN</td>
-                                <td id="outTarget" class="border border-slate-300 px-2 py-1">-</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 text-slate-700">TEMPAT</td>
-                                <td id="outVenue" colspan="3" class="border border-slate-300 px-2 py-1">-</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <!-- Objektif & Ringkasan -->
-                    <div class="grid grid-cols-2 gap-2.5 mt-2.5">
-                        <div class="border border-slate-300 rounded-md p-2">
-                            <h3 class="text-[11px] font-bold uppercase text-slate-800 border-b border-slate-200 pb-1 mb-1">Objektif Program</h3>
-                            <p id="outObjective" class="text-[11px] text-slate-700 whitespace-pre-line leading-snug">Sila masukkan objektif program di ruangan borang.</p>
-                        </div>
-                        <div class="border border-slate-300 rounded-md p-2">
-                            <h3 class="text-[11px] font-bold uppercase text-slate-800 border-b border-slate-200 pb-1 mb-1">Ringkasan Aktiviti & Impak</h3>
-                            <p id="outSummary" class="text-[11px] text-slate-700 whitespace-pre-line leading-snug">Sila masukkan ringkasan pelaksanaan aktiviti dan impak program.</p>
-                        </div>
-                    </div>
-
-                    <!-- Galeri Gambar (4 atau 6) -->
-                    <div class="mt-2.5">
-                        <h3 class="text-[11px] font-bold uppercase text-slate-800 mb-1">Lensa Dokumentasi Aktiviti</h3>
-                        <div id="photoGrid" class="grid grid-cols-2 gap-2">
-                            <div class="photo-box-4" id="photoBox1"><span class="text-xs text-slate-400">Gambar 1</span></div>
-                            <div class="photo-box-4" id="photoBox2"><span class="text-xs text-slate-400">Gambar 2</span></div>
-                            <div class="photo-box-4" id="photoBox3"><span class="text-xs text-slate-400">Gambar 3</span></div>
-                            <div class="photo-box-4" id="photoBox4"><span class="text-xs text-slate-400">Gambar 4</span></div>
-                            <div class="photo-box-6 hidden" id="photoBox5"><span class="text-xs text-slate-400">Gambar 5</span></div>
-                            <div class="photo-box-6 hidden" id="photoBox6"><span class="text-xs text-slate-400">Gambar 6</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BAWAH: Ruangan Tandatangan + QR Code -->
-                <div class="mt-3 pt-2.5 border-t border-slate-300 flex items-end justify-between gap-4 text-xs">
-                    <div class="grid grid-cols-2 gap-6 flex-1">
-                        <div>
-                            <p class="text-slate-500 mb-6">Disediakan oleh:</p>
-                            <div class="border-b border-dotted border-slate-500 w-11/12 mb-1"></div>
-                            <p id="outPreparedBy" class="font-bold text-slate-800 uppercase text-[11px]">NAMA PENYEDIA LAPORAN</p>
-                        </div>
-                        <div>
-                            <p class="text-slate-500 mb-6">Disahkan oleh:</p>
-                            <div class="border-b border-dotted border-slate-500 w-11/12 mb-1"></div>
-                            <p id="outVerifiedBy" class="font-bold text-slate-800 uppercase text-[11px]">NAMA PENGESAH / PENTADBIR</p>
-                        </div>
-                    </div>
-
-                    <!-- Kotak QR Code (Muncul bila pautan diisi) -->
-                    <div id="qrSection" class="hidden flex-shrink-0 flex items-center gap-2 bg-slate-50 border border-slate-300 p-1.5 rounded-md">
-                        <div id="qrcode" class="bg-white p-0.5"></div>
-                        <div class="max-w-[95px]">
-                            <span class="text-[9px] font-extrabold uppercase text-blue-900 block leading-tight">PAUTAN DIGITAL</span>
-                            <p id="outQrLabel" class="text-[9px] text-slate-600 leading-tight mt-0.5">Imbas kod QR untuk bahan & foto penuh.</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
+      <div id="vm" hidden>
+        <div class="bar"><h2>Rekod 1 Murid 1 Sukan</h2></div>
+        <form id="fm" class="on">
+          <label>Nama murid<input id="mn" required maxlength="80" placeholder="Nama penuh murid"></label>
+          <label>Kelas<input id="mk" required maxlength="20" placeholder="Contoh: 5 Bestari"></label>
+          <label>Rumah sukan<select id="mr"></select></label>
+          <label>Sukan<select id="ms"></select></label>
+          <div class="w" style="display:flex;gap:12px;align-items:center">
+            <button class="p" type="submit">Simpan murid</button>
+            <span id="mmsg" class="meta" role="status"></span>
+          </div>
+        </form>
+        <div id="mlist" class="ov"></div>
+      </div>
     </main>
+  </div>
+</div>
 
-    <script>
-        let currentLayout = 4;
+<!-- Modal Pratonton & Cetakan OPR Rasmi A4 -->
+<div class="print-modal" id="printModal" role="dialog" aria-modal="true" aria-label="Pratonton Cetakan OPR">
+  <div class="print-toolbar">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label style="flex-direction:row;align-items:center;margin:0;font-size:0.8rem">
+        Nama Sekolah:
+        <input type="text" id="schoolInput" placeholder="Contoh: SK TAMAN INDAH">
+      </label>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="p" id="doPrintBtn">Cetak / Simpan PDF</button>
+      <button class="x" id="closePrintBtn" style="float:none;padding:8px 14px">Tutup</button>
+    </div>
+  </div>
+  <div class="a4-paper" id="a4Content"></div>
+</div>
 
-        const fields = [
-            { in: 'inSchoolName', out: 'outSchoolName', default: 'NAMA SEKOLAH ANDA' },
-            { in: 'inSchoolCode', out: 'outSchoolCode', default: 'KOD SEKOLAH: XBA0000', prefix: 'KOD SEKOLAH: ' },
-            { in: 'inProgram', out: 'outProgram', default: 'TAJUK PROGRAM AKAN DIPAPARKAN DI SINI' },
-            { in: 'inDate', out: 'outDate', default: '-' },
-            { in: 'inTime', out: 'outTime', default: '-' },
-            { in: 'inVenue', out: 'outVenue', default: '-' },
-            { in: 'inOrganizer', out: 'outOrganizer', default: '-' },
-            { in: 'inTarget', out: 'outTarget', default: '-' },
-            { in: 'inObjective', out: 'outObjective', default: 'Sila masukkan objektif program di ruangan borang.' },
-            { in: 'inSummary', out: 'outSummary', default: 'Sila masukkan ringkasan pelaksanaan aktiviti dan impak program.' },
-            { in: 'inPreparedBy', out: 'outPreparedBy', default: 'NAMA PENYEDIA LAPORAN' },
-            { in: 'inVerifiedBy', out: 'outVerifiedBy', default: 'NAMA PENGESAH / PENTADBIR' },
-            { in: 'inQrLabel', out: 'outQrLabel', default: 'Imbas kod QR untuk bahan & foto penuh.' }
-        ];
+<!-- Modal Pengurusan Logo Sekolah & Setiap Unit -->
+<div class="print-modal" id="logoModal" role="dialog" aria-modal="true" aria-label="Tetapan Logo Sekolah dan Unit">
+  <div class="print-toolbar" style="max-width:860px;flex-direction:column;align-items:stretch;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px">
+      <strong style="color:var(--theme-accent);font-size:1.05rem">Tetapan Logo Sekolah &amp; Setiap Unit Gerko</strong>
+      <button type="button" class="x" id="closeLogoMgr" style="float:none;padding:6px 12px">Tutup</button>
+    </div>
 
-        // Tukar Susun Atur 4 atau 6 Gambar
-        function setPhotoLayout(count) {
-            currentLayout = count;
-            const grid = document.getElementById('photoGrid');
-            const btn4 = document.getElementById('btnLayout4');
-            const btn6 = document.getElementById('btnLayout6');
+    <div class="logo-item" style="background:rgba(6,182,212,0.1);border-color:var(--line-bright);flex-wrap:wrap">
+      <div class="logo-preview-sq" id="mgrSchoolPreview" style="width:56px;height:56px">TIADA</div>
+      <div style="flex:1;min-width:200px">
+        <strong style="display:block;font-size:0.92rem;margin-bottom:4px">Logo Utama Sekolah &amp; Nama Sekolah</strong>
+        <input type="text" id="mgrSchoolName" placeholder="Masukkan Nama Sekolah..." style="width:100%;padding:6px 9px;font-size:0.84rem;margin-bottom:6px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <label class="btn-act" style="flex-direction:row;cursor:pointer;margin:0">
+            Muat Naik Logo Sekolah
+            <input type="file" id="uploadSchoolLogo" accept="image/*" hidden>
+          </label>
+          <button type="button" class="x" id="removeSchoolLogo" style="float:none">Padam Logo</button>
+        </div>
+      </div>
+    </div>
 
-            if (count === 4) {
-                grid.className = 'grid grid-cols-2 gap-2';
-                btn4.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-blue-600 text-white transition';
-                btn6.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-slate-200 text-slate-700 transition';
-                document.getElementById('inputWrap5').classList.add('hidden');
-                document.getElementById('inputWrap6').classList.add('hidden');
-                document.getElementById('photoBox5').classList.add('hidden');
-                document.getElementById('photoBox6').classList.add('hidden');
+    <div style="font-size:0.84rem;font-weight:700;color:#cbd5e1">Logo Bagi Setiap Unit Gerko:</div>
+    <div class="logo-grid" id="unitLogosGrid"></div>
+  </div>
+</div>
 
-                for (let i = 1; i <= 4; i++) {
-                    const box = document.getElementById(`photoBox${i}`);
-                    box.classList.remove('photo-box-6');
-                    box.classList.add('photo-box-4');
-                }
-            } else {
-                grid.className = 'grid grid-cols-3 gap-2';
-                btn6.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-blue-600 text-white transition';
-                btn4.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-slate-200 text-slate-700 transition';
-                document.getElementById('inputWrap5').classList.remove('hidden');
-                document.getElementById('inputWrap6').classList.remove('hidden');
-                document.getElementById('photoBox5').classList.remove('hidden');
-                document.getElementById('photoBox6').classList.remove('hidden');
+<script>
+var UNITS = [
+  { k: "b", n: "Unit Beruniform", label: "UNIT BERUNIFORM", u: ["Pengakap", "Kadet Remaja Sekolah", "Persatuan Bulan Sabit Merah", "Tunas Puteri", "Puteri Islam"] },
+  { k: "k", n: "Kelab dan Persatuan", label: "KELAB & PERSATUAN", u: ["Persatuan Bahasa Melayu", "Kelab Bahasa Inggeris", "Kelab Sains dan Matematik", "Kelab Kesenian dan Kebudayaan", "Persatuan Agama Islam"] },
+  { k: "s", n: "Sukan dan Permainan", label: "SUKAN & PERMAINAN", u: ["Bola Sepak", "Badminton", "Olahraga", "Bola Jaring", "Catur"] }
+];
 
-                for (let i = 1; i <= 6; i++) {
-                    const box = document.getElementById(`photoBox${i}`);
-                    box.classList.remove('photo-box-4');
-                    box.classList.add('photo-box-6');
-                }
-            }
-            localStorage.setItem('oprSekolahLayout', count);
-        }
+var KEY = "opr-gerko-v1", LOGO_KEY = "opr-gerko-logos-v1", data = [], logos = { school: "", units: {} }, sel = "", del = "", editId = null, tempPhotos = [], activePrintItem = null;
+try { data = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { data = []; }
+try {
+  var savedLogos = JSON.parse(localStorage.getItem(LOGO_KEY) || "null");
+  if (savedLogos && typeof savedLogos === "object") {
+    logos.school = savedLogos.school || "";
+    logos.units = savedLogos.units || {};
+  }
+} catch (e) {}
 
-        // Jana QR Code daripada URL
-        function generateQR() {
-            const url = document.getElementById('inQrUrl').value.trim();
-            const qrSection = document.getElementById('qrSection');
-            const qrContainer = document.getElementById('qrcode');
-            localStorage.setItem('oprSekolahQrUrl', url);
+function saveLogos() {
+  try {
+    localStorage.setItem(LOGO_KEY, JSON.stringify(logos));
+  } catch (e) {
+    document.getElementById("photoErr").textContent = "Ruang storan pelayar penuh untuk menyimpan logo.";
+  }
+}
 
-            if (url !== '') {
-                qrSection.classList.remove('hidden');
-                qrContainer.innerHTML = '';
-                new QRCode(qrContainer, {
-                    text: url,
-                    width: 54,
-                    height: 54,
-                    colorDark: "#0f172a",
-                    colorLight: "#ffffff",
-                    correctLevel: QRCode.CorrectLevel.M
-                });
-            } else {
-                qrSection.classList.add('hidden');
-                qrContainer.innerHTML = '';
-            }
-        }
+function resizeLogo(file) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var maxDim = 220;
+        var scale = Math.max(img.width, img.height) > maxDim ? (maxDim / Math.max(img.width, img.height)) : 1;
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/png"));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
-        // Kemas kini pratonton secara langsung & simpan dalam LocalStorage
-        function updatePreview() {
-            const savedData = {};
-            fields.forEach(item => {
-                const val = document.getElementById(item.in).value;
-                savedData[item.in] = val;
-                const outEl = document.getElementById(item.out);
-                if (val.trim() !== '') {
-                    outEl.textContent = item.prefix ? item.prefix + val : val;
-                } else {
-                    outEl.textContent = item.default;
-                }
-            });
-            localStorage.setItem('oprSekolahData', JSON.stringify(savedData));
-        }
+function updateHeroBrand() {
+  var sName = "";
+  try { sName = localStorage.getItem("opr-school-name") || ""; } catch (e) {}
+  var box = document.getElementById("heroSchoolLogoBox");
+  var img = document.getElementById("heroSchoolLogoImg");
+  if (logos.school) {
+    img.src = logos.school;
+    box.hidden = false;
+  } else {
+    box.hidden = true;
+  }
+  document.getElementById("heroTitle").textContent = sName ? ("Pengurusan OPR — " + sName) : "Pengurusan OPR Unit Gerko";
+}
 
-        // Tukar warna tema laporan
-        function setTheme(colorHex) {
-            document.getElementById('docHeader').style.backgroundColor = colorHex;
-            document.getElementById('programBanner').style.borderColor = colorHex;
-            localStorage.setItem('oprSekolahTheme', colorHex);
-        }
+if (!data.length) {
+  data = [{
+    id: 1,
+    u: "Pengakap",
+    d: "2026-11-14",
+    t: "Perkhemahan Unit Sehari",
+    p: "Padang sekolah",
+    h: 42,
+    g: "Cikgu Aminah",
+    o: "Melatih kemahiran asas berkhemah dan kerja berpasukan.",
+    impak: "Semua ahli berjaya mendirikan khemah dan menguasai ikatan asas dengan baik.",
+    kekuatan: "Kerjasama berpasukan murid sangat tinggi dan komitmen guru penasihat cemerlang.",
+    kekangan: "Cuaca agak panas pada sesi tengah hari.",
+    cadangan: "Menyediakan kanopi tambahan untuk sesi aktiviti luar.",
+    kew: "Peruntukan Kokurikulum RM150.00",
+    imgs: []
+  }];
+}
 
-        // Muat naik logo sekolah
-        function uploadLogo(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.getElementById('outLogo');
-                img.src = e.target.result;
-                document.getElementById('logoContainer').classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        }
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
+  } catch (e) {
+    document.getElementById("photoErr").textContent = "Ruang storan pelayar penuh. Sila padam laporan lama atau kurangkan saiz gambar.";
+    return false;
+  }
+}
 
-        // Muat naik gambar aktiviti
-        function uploadPhoto(event, index) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const box = document.getElementById(`photoBox${index}`);
-                box.innerHTML = `<img src="${e.target.result}" alt="Gambar ${index}">`;
-                box.style.border = '1px solid #cbd5e1';
-            };
-            reader.readAsDataURL(file);
-        }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
 
-        // Set semula borang
-        function resetForm() {
-            if (!confirm('Adakah anda pasti mahu mengosongkan semua maklumat?')) return;
-            localStorage.removeItem('oprSekolahData');
-            localStorage.removeItem('oprSekolahQrUrl');
-            fields.forEach(item => {
-                document.getElementById(item.in).value = '';
-            });
-            document.getElementById('inQrUrl').value = '';
-            for (let i = 1; i <= 6; i++) {
-                const box = document.getElementById(`photoBox${i}`);
-                box.innerHTML = `<span class="text-xs text-slate-400">Gambar ${i}</span>`;
-                box.style.border = '1px dashed #cbd5e1';
-            }
-            document.getElementById('logoContainer').classList.add('hidden');
-            generateQR();
-            updatePreview();
-        }
+function kat(u) {
+  for (var i = 0; i < UNITS.length; i++) {
+    if (UNITS[i].u.indexOf(u) > -1) return UNITS[i].k;
+  }
+  return "k";
+}
 
-        // Muatkan semula data tersimpan semasa halaman dibuka
-        window.onload = function() {
-            const saved = JSON.parse(localStorage.getItem('oprSekolahData'));
-            if (saved) {
-                fields.forEach(item => {
-                    if (saved[item.in]) {
-                        document.getElementById(item.in).value = saved[item.in];
-                    }
-                });
-            }
-            const savedTheme = localStorage.getItem('oprSekolahTheme');
-            if (savedTheme) setTheme(savedTheme);
+function katLabel(k) {
+  for (var i = 0; i < UNITS.length; i++) {
+    if (UNITS[i].k === k) return UNITS[i].label;
+  }
+  return "DIGITAL GERKO SYSTEM";
+}
 
-            const savedLayout = localStorage.getItem('oprSekolahLayout');
-            if (savedLayout) setPhotoLayout(parseInt(savedLayout));
+function cnt(u) {
+  return data.filter(function (x) { return x.u === u; }).length;
+}
 
-            const savedQr = localStorage.getItem('oprSekolahQrUrl');
-            if (savedQr) {
-                document.getElementById('inQrUrl').value = savedQr;
-                generateQR();
-            }
+function applyTheme(k) {
+  document.body.setAttribute("data-kat", k || "all");
+  document.getElementById("sysBadge").textContent = katLabel(k);
+}
 
-            updatePreview();
-        };
-    </script>
+function side() {
+  var h = '<button class="unit" aria-pressed="' + (sel === "" ? "true" : "false") + '" data-u=""><span class="unit-left"><span>Semua unit</span></span><span class="n">' + data.length + '</span></button>';
+  UNITS.forEach(function (g) {
+    var t = g.u.reduce(function (a, u) { return a + cnt(u); }, 0);
+    h += '<div class="grp ' + g.k + '"><span>' + g.n + '</span><span>' + t + '</span></div>';
+    g.u.forEach(function (u) {
+      var uLogo = logos.units && logos.units[u] ? '<img class="unit-logo-mini" src="' + logos.units[u] + '" alt="">' : '';
+      h += '<button class="unit ' + g.k + '" aria-pressed="' + (sel === u) + '" data-u="' + esc(u) + '"><span class="unit-left">' + uLogo + '<span>' + esc(u) + '</span></span><span class="n">' + cnt(u) + '</span></button>';
+    });
+  });
+  document.getElementById("side").innerHTML = h;
+}
+
+function list() {
+  var rows = data.filter(function (x) { return !sel || x.u === sel; }).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+  document.getElementById("tt").textContent = sel || "Semua unit";
+  applyTheme(sel ? kat(sel) : "all");
+
+  var h = "";
+  if (!rows.length) {
+    h = '<div class="empty">Belum ada OPR untuk unit ini. Tekan <strong>+ Tambah OPR</strong> untuk mula.</div>';
+  }
+  rows.forEach(function (x) {
+    var gallery = "";
+    if (Array.isArray(x.imgs) && x.imgs.length) {
+      var cols = x.imgs.length === 4 ? "cols-2" : "cols-3";
+      var fitCls = x.imgFit === "contain" ? " fit-contain" : " fit-cover";
+      gallery = '<div class="opr-gallery ' + cols + fitCls + '">' + x.imgs.map(function (src, idx) {
+        return '<div class="opr-photo-frame"><img src="' + src + '" alt="Dokumentasi aktiviti ' + (idx + 1) + '" loading="lazy"></div>';
+      }).join("") + '</div>';
+    }
+    var uLogoHtml = logos.units && logos.units[x.u] ? '<img class="opr-unit-logo" src="' + logos.units[x.u] + '" alt="Logo ' + esc(x.u) + '">' : '';
+    var hasKkcBox = x.kekuatan || x.kekangan || x.cadangan;
+    var kkcCardsHtml = hasKkcBox
+      ? '<div class="kkc-cards">' +
+          '<div class="kkc-card str"><strong>Kekuatan</strong><div>' + esc(x.kekuatan || "-") + '</div></div>' +
+          '<div class="kkc-card weak"><strong>Kekangan</strong><div>' + esc(x.kekangan || "-") + '</div></div>' +
+          '<div class="kkc-card imp"><strong>Cadangan Penambahbaikan</strong><div>' + esc(x.cadangan || "-") + '</div></div>' +
+        '</div>'
+      : (x.kkc ? '<p><strong style="color:var(--theme-accent)">Kekuatan, Kekangan &amp; Cadangan:</strong> ' + esc(x.kkc) + '</p>' : '');
+    var extraInfo =
+      (x.impak ? '<p><strong style="color:var(--theme-accent)">Pencapaian &amp; Impak:</strong> ' + esc(x.impak) + '</p>' : '') +
+      kkcCardsHtml +
+      (x.kew ? '<p><strong style="color:var(--theme-accent)">Kewangan Program:</strong> ' + esc(x.kew) + '</p>' : '');
+    h += '<article class="opr ' + kat(x.u) + '"><div class="opr-actions"><button class="btn-print-sm" data-print="' + x.id + '">Cetak</button><button class="btn-act" data-edit="' + x.id + '">Edit</button><button class="x" data-del="' + x.id + '">' + (del == x.id ? "Sahkan?" : "Padam") + '</button></div><div class="opr-title-row">' + uLogoHtml + '<h3 style="margin:0">' + esc(x.t) + '</h3></div><div class="meta">' + esc(x.u) + ' &middot; ' + esc(x.d) + (x.p ? ' &middot; ' + esc(x.p) : '') + (x.r ? ' &middot; Rumah ' + esc(x.r) : '') + (x.h !== "" && x.h != null ? ' &middot; ' + esc(x.h) + ' murid' : '') + (x.g ? ' &middot; ' + esc(x.g) : '') + '</div>' + (x.o ? '<p>' + esc(x.o) + '</p>' : '') + extraInfo + gallery + '</article>';
+  });
+  document.getElementById("list").innerHTML = h;
+}
+
+function all() {
+  side();
+  list();
+}
+
+function fillSel() {
+  var h = "";
+  UNITS.forEach(function (g) {
+    h += '<optgroup label="' + g.n + '">' + g.u.map(function (u) { return '<option>' + esc(u) + '</option>'; }).join("") + '</optgroup>';
+  });
+  document.getElementById("u").innerHTML = h;
+}
+
+/* Pemampatan Gambar Supaya Ringan & Pantas */
+function compressImage(file) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var maxW = 720;
+        var scale = img.width > maxW ? (maxW / img.width) : 1;
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPhotoPreviews() {
+  var box = document.getElementById("photoPreviews");
+  var badge = document.getElementById("photoCount");
+  var fitMode = document.getElementById("imgFitMode").value;
+  var count = tempPhotos.length;
+  badge.textContent = count + " / 6 gambar (Min 4)";
+  if (count >= 4 && count <= 6) {
+    badge.classList.add("ok");
+  } else {
+    badge.classList.remove("ok");
+  }
+  box.className = "photo-previews" + (fitMode === "contain" ? " fit-contain" : " fit-cover");
+  box.innerHTML = tempPhotos.map(function (src, idx) {
+    return '<div class="thumb"><img src="' + src + '" alt="Pratonton ' + (idx + 1) + '"><button type="button" data-rm-img="' + idx + '" aria-label="Buang gambar">&times;</button></div>';
+  }).join("");
+}
+
+document.getElementById("imgFitMode").addEventListener("change", renderPhotoPreviews);
+
+document.getElementById("imgs").addEventListener("change", function (e) {
+  var files = Array.prototype.slice.call(e.target.files || []);
+  var errEl = document.getElementById("photoErr");
+  errEl.textContent = "";
+  if (!files.length) return;
+
+  var slotsLeft = 6 - tempPhotos.length;
+  if (slotsLeft <= 0) {
+    errEl.textContent = "Had maksimum 6 keping gambar telah dicapai.";
+    e.target.value = "";
+    return;
+  }
+
+  if (files.length > slotsLeft) {
+    errEl.textContent = "Hanya " + slotsLeft + " keping lagi dibenarkan (maksimum 6 keping).";
+    files = files.slice(0, slotsLeft);
+  }
+
+  Promise.all(files.map(compressImage)).then(function (encoded) {
+    tempPhotos = tempPhotos.concat(encoded).slice(0, 6);
+    renderPhotoPreviews();
+    e.target.value = "";
+  }).catch(function () {
+    errEl.textContent = "Gagal memproses salah satu fail gambar.";
+  });
+});
+
+document.getElementById("photoPreviews").addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-rm-img]");
+  if (!btn) return;
+  var idx = +btn.getAttribute("data-rm-img");
+  tempPhotos.splice(idx, 1);
+  document.getElementById("photoErr").textContent = "";
+  renderPhotoPreviews();
+});
+
+document.getElementById("side").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-u]");
+  if (!b) return;
+  sel = b.getAttribute("data-u");
+  if (!document.getElementById("vm").hidden) {
+    tab(false);
+  }
+  all();
+});
+
+document.getElementById("list").addEventListener("click", function (e) {
+  var bDel = e.target.closest("[data-del]");
+  if (bDel) {
+    var id = +bDel.getAttribute("data-del");
+    if (del === id) {
+      data = data.filter(function (x) { return x.id !== id; });
+      if (editId === id) resetFormState();
+      del = "";
+      save();
+      all();
+    } else {
+      del = id;
+      list();
+    }
+    return;
+  }
+
+  var bEdit = e.target.closest("[data-edit]");
+  if (bEdit) {
+    var eid = +bEdit.getAttribute("data-edit");
+    var item = data.find(function (x) { return x.id === eid; });
+    if (!item) return;
+    editId = eid;
+    f.classList.add("on");
+    document.getElementById("formTitle").textContent = "Kemaskini Laporan OPR";
+    document.getElementById("editHint").textContent = "Mod Edit Aktif";
+    document.getElementById("saveBtn").textContent = "Kemaskini OPR";
+    document.getElementById("u").value = item.u || "";
+    document.getElementById("d").value = item.d || "";
+    document.getElementById("t").value = item.t || "";
+    document.getElementById("p").value = item.p || "";
+    document.getElementById("r").value = item.r || "";
+    document.getElementById("h").value = item.h != null ? item.h : "";
+    document.getElementById("g").value = item.g || "";
+    document.getElementById("o").value = item.o || "";
+    document.getElementById("impak").value = item.impak || "";
+    document.getElementById("kekuatan").value = item.kekuatan || item.kkc || "";
+    document.getElementById("kekangan").value = item.kekangan || "";
+    document.getElementById("cadangan").value = item.cadangan || "";
+    document.getElementById("kew").value = item.kew || "";
+    document.getElementById("imgFitMode").value = item.imgFit || "cover";
+    tempPhotos = Array.isArray(item.imgs) ? item.imgs.slice() : [];
+    renderPhotoPreviews();
+    document.getElementById("photoErr").textContent = "";
+    f.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("t").focus();
+    return;
+  }
+
+  var bPrint = e.target.closest("[data-print]");
+  if (bPrint) {
+    var pid = +bPrint.getAttribute("data-print");
+    var pItem = data.find(function (x) { return x.id === pid; });
+    if (pItem) openPrintPreview(pItem);
+  }
+});
+
+var f = document.getElementById("f");
+function resetFormState() {
+  editId = null;
+  f.reset();
+  f.classList.remove("on");
+  tempPhotos = [];
+  renderPhotoPreviews();
+  document.getElementById("photoErr").textContent = "";
+  document.getElementById("formTitle").textContent = "Tambah Laporan OPR Baharu";
+  document.getElementById("editHint").textContent = "";
+  document.getElementById("saveBtn").textContent = "Simpan OPR";
+}
+
+document.getElementById("add").onclick = function () {
+  resetFormState();
+  f.classList.add("on");
+  if (sel) document.getElementById("u").value = sel;
+  document.getElementById("d").valueAsDate = new Date();
+  document.getElementById("t").focus();
+};
+
+document.getElementById("c").onclick = function () {
+  resetFormState();
+};
+
+f.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var errEl = document.getElementById("photoErr");
+  if (tempPhotos.length < 4 || tempPhotos.length > 6) {
+    errEl.textContent = "Sila muat naik sekurang-kurangnya 4 hingga 6 keping gambar sebelum menyimpan OPR.";
+    return;
+  }
+  errEl.textContent = "";
+  var v = function (i) { return document.getElementById(i).value; };
+  var payload = {
+    id: editId || Date.now(),
+    u: v("u"),
+    d: v("d"),
+    t: v("t"),
+    p: v("p"),
+    h: v("h"),
+    g: v("g"),
+    o: v("o"),
+    impak: v("impak"),
+    kekuatan: v("kekuatan"),
+    kekangan: v("kekangan"),
+    cadangan: v("cadangan"),
+    kew: v("kew"),
+    r: v("r"),
+    imgFit: v("imgFitMode"),
+    imgs: tempPhotos.slice()
+  };
+
+  var backup = data.slice();
+  if (editId) {
+    data = data.map(function (x) { return x.id === editId ? payload : x; });
+  } else {
+    data.push(payload);
+  }
+
+  if (save()) {
+    resetFormState();
+    all();
+  } else {
+    data = backup;
+  }
+});
+
+/* Sistem Cetakan Rasmi A4 */
+var schoolInput = document.getElementById("schoolInput");
+try { schoolInput.value = localStorage.getItem("opr-school-name") || "SEKOLAH KEBANGSAAN / MENENGAH"; } catch (e) {}
+
+schoolInput.addEventListener("input", function () {
+  try { localStorage.setItem("opr-school-name", schoolInput.value); } catch (e) {}
+  updateHeroBrand();
+  if (activePrintItem) renderA4(activePrintItem);
+});
+
+function renderA4(x) {
+  var school = esc(schoolInput.value.trim() || "LAPORAN KOKURIKULUM SEKOLAH");
+  var k = kat(x.u);
+  var palette = {
+    b: {
+      main: "#1d4ed8",
+      main2: "#0284c7",
+      soft: "#eff6ff",
+      tint: "rgba(37, 99, 235, 0.16)",
+      tintStrong: "#dbeafe",
+      border: "#93c5fd",
+      tag: "UNIT BERUNIFORM",
+      pattern: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%231d4ed8' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M30 4c7 9 7 17 0 26-7-9-7-17 0-26zm0 52c7-9 7-17 0-26-7 9-7 17 0 26zM4 30c9-7 17-7 26 0-9 7-17 7-26 0zm52 0c-9-7-17-7-26 0 9 7 17 7 26 0z'/%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3C/g%3E%3C/svg%3E\")"
+    },
+    k: {
+      main: "#047857",
+      main2: "#0d9488",
+      soft: "#ecfdf5",
+      tint: "rgba(5, 150, 105, 0.16)",
+      tintStrong: "#d1fae5",
+      border: "#6ee7b7",
+      tag: "KELAB & PERSATUAN",
+      pattern: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23047857' stroke-opacity='0.18' stroke-width='1'%3E%3Cpolygon points='30,3 54,16 54,44 30,57 6,44 6,16'/%3E%3Cpath d='M30 10c5 8 5 12 0 20-5-8-5-12 0-20zm0 40c5-8 5-12 0-20-5 8-5 12 0 20zM10 30c8-5 12-5 20 0-8 5-12 5-20 0zm40 0c-8-5-12-5-20 0 8 5 12 5 20 0z'/%3E%3C/g%3E%3C/svg%3E\")"
+    },
+    s: {
+      main: "#b45309",
+      main2: "#d97706",
+      soft: "#fffbeb",
+      tint: "rgba(217, 119, 6, 0.16)",
+      tintStrong: "#fef3c7",
+      border: "#fcd34d",
+      tag: "SUKAN & PERMAINAN",
+      pattern: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M0 60L60 0M-15 15L15-15M45 75L75 45'/%3E%3Cpath d='M30 6c5 8 5 16 0 24-5-8-5-16 0-24zm0 48c5-8 5-16 0-24-5 8-5 16 0 24zM6 30c8-5 16-5 24 0-8 5-16 5-24 0zm48 0c-8-5-16-5-24 0 8 5 16 5 24 0z'/%3E%3C/g%3E%3C/svg%3E\")"
+    }
+  }[k] || { main: "#0f172a", main2: "#1e293b", soft: "#f8fafc", tint: "rgba(15, 23, 42, 0.1)", tintStrong: "#e2e8f0", border: "#94a3b8", tag: "UNIT GERKO", pattern: "none" };
+
+  var paper = document.getElementById("a4Content");
+  paper.style.setProperty("--print-color", palette.main);
+  paper.style.setProperty("--print-color-2", palette.main2);
+  paper.style.setProperty("--print-soft", palette.soft);
+  paper.style.setProperty("--print-tint", palette.tint);
+  paper.style.setProperty("--print-tint-strong", palette.tintStrong);
+  paper.style.setProperty("--print-border", palette.border);
+  paper.style.setProperty("--print-pattern", palette.pattern);
+
+  var cols = (x.imgs && x.imgs.length === 4) ? "c2" : "c3";
+  var fitCls = x.imgFit === "contain" ? " fit-contain" : " fit-cover";
+  var photosHtml = (x.imgs && x.imgs.length)
+    ? '<div class="a4-photos ' + cols + fitCls + '">' + x.imgs.map(function (src) { return '<div class="a4-photo-frame"><img src="' + src + '" alt="Foto Aktiviti"></div>'; }).join("") + '</div>'
+    : '<p style="color:#64748b;font-style:italic">Tiada gambar dilampirkan.</p>';
+
+  var schoolLogoHtml = logos.school ? '<img class="a4-logo-img" src="' + logos.school + '" alt="Logo Sekolah">' : '';
+  var unitLogoHtml = (logos.units && logos.units[x.u]) ? '<img class="a4-logo-img" src="' + logos.units[x.u] + '" alt="Logo ' + esc(x.u) + '">' : '';
+  var logosWrap = (schoolLogoHtml || unitLogoHtml) ? '<div class="a4-logos">' + schoolLogoHtml + unitLogoHtml + '</div>' : '';
+
+  var kewRow = x.kew
+    ? '<tr><td class="lbl">RUMAH SUKAN</td><td>' + esc(x.r || "Semua / Tidak Berkaitan") + '</td><td class="lbl">KEWANGAN</td><td>' + esc(x.kew) + '</td></tr>' +
+      '<tr><td class="lbl">GURU PENASIHAT</td><td colspan="3">' + esc(x.g || "-") + '</td></tr>'
+    : '<tr><td class="lbl">RUMAH SUKAN</td><td>' + esc(x.r || "Semua / Tidak Berkaitan") + '</td><td class="lbl">GURU PENASIHAT</td><td>' + esc(x.g || "-") + '</td></tr>';
+
+  paper.innerHTML =
+    '<div class="a4-body">' +
+      '<div class="a4-header">' +
+        '<div style="display:flex;align-items:center;gap:10px">' + logosWrap + '<div><h2>' + school + '</h2><p>LAPORAN DOKUMENTASI BERGAMBAR &bull; ' + palette.tag + '</p></div></div>' +
+        '<span class="a4-badge">ONE PAGE REPORT (OPR)</span>' +
+      '</div>' +
+      '<table class="a4-table">' +
+        '<tr><td class="lbl">NAMA AKTIVITI</td><td colspan="3"><strong>' + esc(x.t) + '</strong></td></tr>' +
+        '<tr><td class="lbl">UNIT GERKO</td><td>' + esc(x.u) + '</td><td class="lbl">TARIKH</td><td>' + esc(x.d) + '</td></tr>' +
+        '<tr><td class="lbl">TEMPAT</td><td>' + esc(x.p || "-") + '</td><td class="lbl">KEHADIRAN</td><td>' + (x.h !== "" && x.h != null ? esc(x.h) + ' Orang Murid' : '-') + '</td></tr>' +
+        kewRow +
+      '</table>' +
+      '<div class="a4-two-col">' +
+        '<div class="a4-box"><h4>Objektif &amp; Ringkasan Aktiviti</h4><p>' + esc(x.o || "-") + '</p></div>' +
+        '<div class="a4-box"><h4>Pencapaian &amp; Impak Program</h4><p>' + esc(x.impak || "-") + '</p></div>' +
+      '</div>' +
+      '<div class="a4-kkc-grid">' +
+        '<div class="a4-box str"><h4>Kekuatan</h4><p>' + esc(x.kekuatan || x.kkc || "-") + '</p></div>' +
+        '<div class="a4-box weak"><h4>Kekangan</h4><p>' + esc(x.kekangan || "-") + '</p></div>' +
+        '<div class="a4-box imp"><h4>Cadangan Penambahbaikan</h4><p>' + esc(x.cadangan || "-") + '</p></div>' +
+      '</div>' +
+      '<div class="a4-box a4-gallery-box"><h4>Lensa Dokumentasi Aktiviti</h4>' + photosHtml + '</div>' +
+    '</div>' +
+    '<div class="a4-sign">' +
+      '<div>Disediakan oleh:<div class="a4-line"></div><strong>' + esc(x.g || "GURU PENASIHAT UNIT") + '</strong><br><span style="color:#475569">Guru Penasihat ' + esc(x.u) + '</span></div>' +
+      '<div>Disahkan oleh:<div class="a4-line"></div><strong>SETIAUSAHA KOKURIKULUM / PK KOKURIKULUM</strong><br><span style="color:#475569">' + school + '</span></div>' +
+    '</div>';
+}
+
+function openPrintPreview(item) {
+  activePrintItem = item;
+  renderA4(item);
+  document.getElementById("printModal").classList.add("on");
+}
+
+document.getElementById("printAll").onclick = function () {
+  var rows = data.filter(function (x) { return !sel || x.u === sel; }).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+  if (rows.length) openPrintPreview(rows[0]);
+};
+
+document.getElementById("closePrintBtn").onclick = function () {
+  document.getElementById("printModal").classList.remove("on");
+  activePrintItem = null;
+};
+
+document.getElementById("doPrintBtn").onclick = function () {
+  var paper = document.getElementById("a4Content");
+  var styles = document.querySelector("style").innerHTML;
+  var inlineVars = paper.getAttribute("style") || "";
+  var win = window.open("", "_blank", "width=900,height=1100");
+  if (win) {
+    win.document.open();
+    win.document.write(
+      '<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Cetak OPR A4</title>' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">' +
+      '<style>' + styles + '\n@page{size:A4 portrait;margin:0 !important;}\nhtml,body{background:#fff !important;margin:0 !important;padding:0 !important;width:210mm !important;height:297mm !important;max-height:297mm !important;overflow:hidden !important;}\n.a4-paper{width:210mm !important;height:297mm !important;min-height:297mm !important;max-height:297mm !important;overflow:hidden !important;box-shadow:none !important;border-radius:0 !important;margin:0 !important;page-break-after:avoid !important;break-inside:avoid !important;}</style>' +
+      '</head><body><div class="a4-paper" style="' + inlineVars + '">' + paper.innerHTML + '</div>' +
+      '<script>window.onload=function(){setTimeout(function(){window.focus();window.print();},350);};<\/script>' +
+      '</body></html>'
+    );
+    win.document.close();
+  } else {
+    window.focus();
+    window.print();
+  }
+};
+
+var RUMAH = ["Sibuan", "Mataking", "Mabul", "Bohey Dulang"], MK = "murid-1m1s-v1", mur = [], msg = "";
+try { mur = JSON.parse(localStorage.getItem(MK) || "[]"); } catch (e) { mur = []; }
+function msave() { try { localStorage.setItem(MK, JSON.stringify(mur)); } catch (e) {} }
+function opts(a) { return a.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join(""); }
+
+function rm() {
+  var h = '<div class="rm">' + RUMAH.map(function (r) {
+    return '<div>' + esc(r) + '<b>' + mur.filter(function (m) { return m.r === r; }).length + '</b></div>';
+  }).join("") + '</div>';
+  var rows = mur.slice().sort(function (a, b) { return a.r + a.n < b.r + b.n ? -1 : 1; });
+  h += rows.length
+    ? '<table><tr><th>Nama</th><th>Kelas</th><th>Rumah</th><th>Sukan</th><th></th></tr>' + rows.map(function (m) {
+      return '<tr><td>' + esc(m.n) + '</td><td>' + esc(m.k) + '</td><td>' + esc(m.r) + '</td><td>' + esc(m.s) + '</td><td><button class="x" style="float:none" data-md="' + m.id + '">Padam</button></td></tr>';
+    }).join("") + '</table>'
+    : '<div class="empty">Belum ada murid. Tambah murid dan pilih satu sukan.</div>';
+  document.getElementById("mlist").innerHTML = h;
+  document.getElementById("mmsg").textContent = msg;
+}
+
+document.getElementById("mr").innerHTML = opts(RUMAH);
+document.getElementById("ms").innerHTML = opts(UNITS[2].u);
+
+document.getElementById("fm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var g = function (i) { return document.getElementById(i).value.trim(); };
+  var n = g("mn"), k = g("mk"), key = n.toLowerCase() + "|" + k.toLowerCase(), old = null;
+  mur.forEach(function (m) { if (m.n.toLowerCase() + "|" + m.k.toLowerCase() === key) old = m; });
+  if (old) {
+    msg = n + " sudah ada. Sukan ditukar daripada " + old.s + " kepada " + g("ms") + " (satu murid satu sukan).";
+    old.r = g("mr");
+    old.s = g("ms");
+  } else {
+    mur.push({ id: Date.now(), n: n, k: k, r: g("mr"), s: g("ms") });
+    msg = "Murid disimpan.";
+  }
+  msave();
+  document.getElementById("mn").value = "";
+  rm();
+});
+
+document.getElementById("mlist").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-md]");
+  if (!b) return;
+  var id = +b.getAttribute("data-md");
+  mur = mur.filter(function (m) { return m.id !== id; });
+  msg = "Murid dipadam.";
+  msave();
+  rm();
+});
+
+function tab(m) {
+  document.getElementById("vo").hidden = m;
+  document.getElementById("vm").hidden = !m;
+  document.getElementById("t1").setAttribute("aria-pressed", String(!m));
+  document.getElementById("t2").setAttribute("aria-pressed", String(m));
+  if (m) {
+    applyTheme("s");
+    document.getElementById("sysBadge").textContent = "1 MURID 1 SUKAN";
+  } else {
+    applyTheme(sel ? kat(sel) : "all");
+  }
+}
+
+document.getElementById("t1").onclick = function () { tab(false); };
+document.getElementById("t2").onclick = function () { tab(true); rm(); };
+
+/* Pengurusan Logo Sekolah & Setiap Unit */
+function renderLogoManager() {
+  var sPrev = document.getElementById("mgrSchoolPreview");
+  sPrev.innerHTML = logos.school ? '<img src="' + logos.school + '" alt="Logo Sekolah">' : 'TIADA';
+  try { document.getElementById("mgrSchoolName").value = localStorage.getItem("opr-school-name") || ""; } catch (e) {}
+
+  var allUnits = [];
+  UNITS.forEach(function (g) {
+    g.u.forEach(function (u) { allUnits.push({ name: u, kat: g.k }); });
+  });
+
+  document.getElementById("unitLogosGrid").innerHTML = allUnits.map(function (item) {
+    var uImg = logos.units && logos.units[item.name] ? '<img src="' + logos.units[item.name] + '" alt="">' : 'TIADA';
+    return '<div class="logo-item">' +
+      '<div class="logo-preview-sq">' + uImg + '</div>' +
+      '<div style="flex:1;min-width:0">' +
+        '<div style="font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px">' + esc(item.name) + '</div>' +
+        '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+          '<label class="btn-act" style="flex-direction:row;cursor:pointer;margin:0;padding:3px 8px;font-size:0.74rem">Pilih<input type="file" accept="image/*" data-unit-logo="' + esc(item.name) + '" hidden></label>' +
+          (logos.units && logos.units[item.name] ? '<button type="button" class="x" data-del-ulogo="' + esc(item.name) + '" style="float:none;padding:3px 7px;font-size:0.74rem">Padam</button>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+document.getElementById("openLogoMgr").onclick = function () {
+  renderLogoManager();
+  document.getElementById("logoModal").classList.add("on");
+};
+
+document.getElementById("closeLogoMgr").onclick = function () {
+  document.getElementById("logoModal").classList.remove("on");
+};
+
+document.getElementById("mgrSchoolName").addEventListener("input", function (e) {
+  try { localStorage.setItem("opr-school-name", e.target.value); } catch (err) {}
+  schoolInput.value = e.target.value;
+  updateHeroBrand();
+});
+
+document.getElementById("uploadSchoolLogo").addEventListener("change", function (e) {
+  var file = e.target.files && e.target.files[0];
+  if (!file) return;
+  resizeLogo(file).then(function (dataUrl) {
+    logos.school = dataUrl;
+    saveLogos();
+    renderLogoManager();
+    updateHeroBrand();
+    e.target.value = "";
+  });
+});
+
+document.getElementById("removeSchoolLogo").onclick = function () {
+  logos.school = "";
+  saveLogos();
+  renderLogoManager();
+  updateHeroBrand();
+};
+
+document.getElementById("unitLogosGrid").addEventListener("change", function (e) {
+  var inp = e.target.closest("[data-unit-logo]");
+  if (!inp || !inp.files || !inp.files[0]) return;
+  var uName = inp.getAttribute("data-unit-logo");
+  resizeLogo(inp.files[0]).then(function (dataUrl) {
+    if (!logos.units) logos.units = {};
+    logos.units[uName] = dataUrl;
+    saveLogos();
+    renderLogoManager();
+    all();
+  });
+});
+
+document.getElementById("unitLogosGrid").addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-del-ulogo]");
+  if (!btn) return;
+  var uName = btn.getAttribute("data-del-ulogo");
+  if (logos.units) delete logos.units[uName];
+  saveLogos();
+  renderLogoManager();
+  all();
+});
+
+updateHeroBrand();
+fillSel();
+all();
+</script>
 </body>
 </html>
