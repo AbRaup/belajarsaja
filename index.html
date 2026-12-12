@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjana OPR Sekolah Pro - One Page Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        /* Saiz Kertas A4 Standard untuk Pratonton & Cetakan */
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+            padding: 10mm 13mm;
+            box-sizing: border-box;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Tetapan Khas Semasa Cetak / Simpan PDF */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            body {
+                background: none;
+                margin: 0;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            .a4-sheet {
+                box-shadow: none;
+                margin: 0;
+                width: 210mm;
+                height: 297mm;
+                page-break-after: avoid;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* Pemangkasan Gambar Kemas (4 Gambar) */
+        .photo-box-4 {
+            width: 100%;
+            height: 155px;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        /* Pemangkasan Gambar Kemas (6 Gambar) */
+        .photo-box-6 {
+            width: 100%;
+            height: 112px;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .photo-box-4 img, .photo-box-6 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Bar Navigasi Atas (Tidak Dicetak) -->
+    <header class="no-print bg-slate-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-blue-600 px-2.5 py-1.5 rounded-lg font-extrabold text-sm tracking-wider">OPR PRO</div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight">Sistem Penjana OPR Sekolah</h1>
+                    <p class="text-xs text-slate-400">Sokongan 4 / 6 Gambar & QR Code Google Drive</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetForm()" class="px-3 py-2 text-xs sm:text-sm bg-slate-700 hover:bg-slate-600 rounded-lg font-medium transition">
+                    Set Semula
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold shadow flex items-center gap-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kandungan Utama -->
+    <main class="max-w-7xl mx-auto p-4 lg:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+        <!-- BAHAGIAN KIRI: BORANG INPUT (Tidak Dicetak) -->
+        <section class="no-print xl:col-span-5 bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4 h-fit">
+            <div class="border-b pb-3 flex justify-between items-center">
+                <h2 class="font-bold text-slate-800 text-base">1. Tetapan & Maklumat Laporan</h2>
+                <span class="text-xs bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full font-medium">Auto-Simpan</span>
+            </div>
+
+            <!-- Warna Tema & Susun Atur Gambar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Tema Warna</label>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="setTheme('#1e3a8a')" class="w-6 h-6 rounded-full bg-blue-900 border-2 border-white ring-2 ring-slate-300"></button>
+                        <button type="button" onclick="setTheme('#065f46')" class="w-6 h-6 rounded-full bg-emerald-800 border-2 border-white ring-2 ring-slate-300"></button>
+                        <button type="button" onclick="setTheme('#7f1d1d')" class="w-6 h-6 rounded-full bg-red-900 border-2 border-white ring-2 ring-slate-300"></button>
+                        <button type="button" onclick="setTheme('#4c1d95')" class="w-6 h-6 rounded-full bg-violet-900 border-2 border-white ring-2 ring-slate-300"></button>
+                        <button type="button" onclick="setTheme('#1e293b')" class="w-6 h-6 rounded-full bg-slate-800 border-2 border-white ring-2 ring-slate-300"></button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Susun Atur Gambar</label>
+                    <div class="flex gap-2">
+                        <button type="button" id="btnLayout4" onclick="setPhotoLayout(4)" class="flex-1 py-1 px-2 text-xs font-bold rounded bg-blue-600 text-white transition">4 Gambar</button>
+                        <button type="button" id="btnLayout6" onclick="setPhotoLayout(6)" class="flex-1 py-1 px-2 text-xs font-bold rounded bg-slate-200 text-slate-700 transition">6 Gambar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo Sekolah -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Logo Sekolah (Pilihan)</label>
+                <input type="file" accept="image/*" onchange="uploadLogo(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            </div>
+
+            <!-- Nama Sekolah & Kod -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Sekolah</label>
+                    <input type="text" id="inSchoolName" oninput="updatePreview()" placeholder="Contoh: SK TAMAN INDAH" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Kod Sekolah</label>
+                    <input type="text" id="inSchoolCode" oninput="updatePreview()" placeholder="Contoh: XBA1234" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Tajuk Program -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Program / Aktiviti</label>
+                <input type="text" id="inProgram" oninput="updatePreview()" placeholder="Contoh: KEJOHANAN SUKAN TAHUNAN KALI KE-15" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <!-- Anjuran & Sasaran -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Unit / Anjuran</label>
+                    <input type="text" id="inOrganizer" oninput="updatePreview()" placeholder="Contoh: Unit Kokurikulum" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Sasaran / Kehadiran</label>
+                    <input type="text" id="inTarget" oninput="updatePreview()" placeholder="Contoh: Semua Murid & Guru (450 Orang)" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Tarikh, Masa & Tempat -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tarikh</label>
+                    <input type="text" id="inDate" oninput="updatePreview()" placeholder="12 Disember 2026" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Masa</label>
+                    <input type="text" id="inTime" oninput="updatePreview()" placeholder="8.00 Pagi - 1.00 Petang" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tempat</label>
+                    <input type="text" id="inVenue" oninput="updatePreview()" placeholder="Padang Sekolah" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Objektif -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Objektif Program</label>
+                <textarea id="inObjective" rows="3" oninput="updatePreview()" placeholder="1. Mencungkil bakat sukan dalam kalangan murid.&#10;2. Memupuk semangat kesukanan dan kerjasama berpasukan." class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+            </div>
+
+            <!-- Ringkasan Aktiviti -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Ringkasan Aktiviti / Impak</label>
+                <textarea id="inSummary" rows="3" oninput="updatePreview()" placeholder="Program dimulakan dengan perbarisan lintas hormat rumah sukan, diikuti acara balapan dan penyampaian hadiah. Majlis berjalan lancar." class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+            </div>
+
+            <!-- Muat Naik Gambar (Dinamik 4 atau 6) -->
+            <div class="border-t pt-3">
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-2">Muat Naik Gambar Aktiviti</label>
+                <div class="grid grid-cols-2 gap-3" id="photoInputsContainer">
+                    <div>
+                        <span class="text-xs text-slate-500 block mb-1">Gambar 1</span>
+                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 1)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block mb-1">Gambar 2</span>
+                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 2)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block mb-1">Gambar 3</span>
+                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 3)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block mb-1">Gambar 4</span>
+                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 4)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
+                    </div>
+                    <div id="inputWrap5" class="hidden">
+                        <span class="text-xs text-slate-500 block mb-1">Gambar 5</span>
+                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 5)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
+                    </div>
+                    <div id="inputWrap6" class="hidden">
+                        <span class="text-xs text-slate-500 block mb-1">Gambar 6</span>
+                        <input type="file" accept="image/*" onchange="uploadPhoto(event, 6)" class="w-full text-xs text-slate-500 file:py-1 file:px-2 file:rounded file:border-0 file:bg-slate-100 file:text-slate-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pautan Google Drive / QR Code -->
+            <div class="border-t pt-3 bg-amber-50/60 p-3 rounded-lg border border-amber-200">
+                <label class="block text-xs font-bold text-amber-900 uppercase mb-1">Pautan Google Drive / Video (Jana QR Code)</label>
+                <input type="url" id="inQrUrl" oninput="generateQR()" placeholder="Tampal pautan https://drive.google.com/... di sini" class="w-full px-3 py-2 text-sm border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none bg-white">
+                <input type="text" id="inQrLabel" oninput="updatePreview()" placeholder="Label QR (Contoh: Imbas untuk gambar penuh)" class="w-full mt-2 px-3 py-1.5 text-xs border border-amber-200 rounded-lg outline-none bg-white">
+            </div>
+
+            <!-- Disediakan & Disahkan Oleh -->
+            <div class="border-t pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Disediakan Oleh (Nama & Jawatan)</label>
+                    <input type="text" id="inPreparedBy" oninput="updatePreview()" placeholder="Ahmad bin Ali (Setiausaha Sukan)" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Disahkan Oleh (Nama & Jawatan)</label>
+                    <input type="text" id="inVerifiedBy" oninput="updatePreview()" placeholder="Siti binti Abu (Guru Besar)" class="w-full px-3 py-2 text-sm border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+            </div>
+        </section>
+
+        <!-- BAHAGIAN KANAN: PRATONTON A4 (Dicetak) -->
+        <section class="xl:col-span-7 print-container overflow-x-auto pb-8">
+            <div class="no-print mb-2 flex items-center justify-between text-xs text-slate-500 px-1">
+                <span>Pratonton Langsung Saiz A4 (1 Muka Surat)</span>
+                <span>Tip: Pilih <strong>Save as PDF</strong> semasa mencetak</span>
+            </div>
+
+            <!-- KERTAS A4 -->
+            <div id="a4Document" class="a4-sheet border border-slate-300">
+                
+                <!-- ATAS: Header Sekolah -->
+                <div>
+                    <div id="docHeader" style="background-color: #1e3a8a;" class="text-white p-3.5 rounded-lg flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div id="logoContainer" class="hidden w-14 h-14 bg-white rounded-lg p-1 flex-shrink-0 flex items-center justify-center">
+                                <img id="outLogo" src="" alt="Logo" class="max-h-full max-w-full object-contain">
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest opacity-85 font-semibold">Laporan Dokumentasi Bergambar (OPR)</p>
+                                <h1 id="outSchoolName" class="text-lg font-extrabold uppercase tracking-wide leading-snug">NAMA SEKOLAH ANDA</h1>
+                                <p id="outSchoolCode" class="text-xs opacity-90 font-medium">KOD SEKOLAH: XBA0000</p>
+                            </div>
+                        </div>
+                        <div class="text-right hidden sm:block">
+                            <span class="bg-white/20 px-3 py-1 rounded text-[11px] font-bold tracking-wider uppercase">ONE PAGE REPORT</span>
+                        </div>
+                    </div>
+
+                    <!-- Tajuk Program -->
+                    <div class="mt-2.5 bg-slate-100 border-l-4 border-blue-900 p-2 rounded-r-lg" id="programBanner">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 block">Nama Program / Aktiviti</span>
+                        <h2 id="outProgram" class="text-sm font-extrabold text-slate-900 uppercase">TAJUK PROGRAM AKAN DIPAPARKAN DI SINI</h2>
+                    </div>
+
+                    <!-- Jadual Butiran Program -->
+                    <table class="w-full mt-2.5 text-xs border-collapse border border-slate-300">
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 w-1/6 text-slate-700">TARIKH</td>
+                                <td id="outDate" class="border border-slate-300 px-2 py-1 w-2/6">-</td>
+                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 w-1/6 text-slate-700">ANJURAN</td>
+                                <td id="outOrganizer" class="border border-slate-300 px-2 py-1 w-2/6">-</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 text-slate-700">MASA</td>
+                                <td id="outTime" class="border border-slate-300 px-2 py-1">-</td>
+                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 text-slate-700">SASARAN</td>
+                                <td id="outTarget" class="border border-slate-300 px-2 py-1">-</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 bg-slate-50 font-bold px-2 py-1 text-slate-700">TEMPAT</td>
+                                <td id="outVenue" colspan="3" class="border border-slate-300 px-2 py-1">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Objektif & Ringkasan -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                        <div class="border border-slate-300 rounded-md p-2">
+                            <h3 class="text-[11px] font-bold uppercase text-slate-800 border-b border-slate-200 pb-1 mb-1">Objektif Program</h3>
+                            <p id="outObjective" class="text-[11px] text-slate-700 whitespace-pre-line leading-snug">Sila masukkan objektif program di ruangan borang.</p>
+                        </div>
+                        <div class="border border-slate-300 rounded-md p-2">
+                            <h3 class="text-[11px] font-bold uppercase text-slate-800 border-b border-slate-200 pb-1 mb-1">Ringkasan Aktiviti & Impak</h3>
+                            <p id="outSummary" class="text-[11px] text-slate-700 whitespace-pre-line leading-snug">Sila masukkan ringkasan pelaksanaan aktiviti dan impak program.</p>
+                        </div>
+                    </div>
+
+                    <!-- Galeri Gambar (4 atau 6) -->
+                    <div class="mt-2.5">
+                        <h3 class="text-[11px] font-bold uppercase text-slate-800 mb-1">Lensa Dokumentasi Aktiviti</h3>
+                        <div id="photoGrid" class="grid grid-cols-2 gap-2">
+                            <div class="photo-box-4" id="photoBox1"><span class="text-xs text-slate-400">Gambar 1</span></div>
+                            <div class="photo-box-4" id="photoBox2"><span class="text-xs text-slate-400">Gambar 2</span></div>
+                            <div class="photo-box-4" id="photoBox3"><span class="text-xs text-slate-400">Gambar 3</span></div>
+                            <div class="photo-box-4" id="photoBox4"><span class="text-xs text-slate-400">Gambar 4</span></div>
+                            <div class="photo-box-6 hidden" id="photoBox5"><span class="text-xs text-slate-400">Gambar 5</span></div>
+                            <div class="photo-box-6 hidden" id="photoBox6"><span class="text-xs text-slate-400">Gambar 6</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAWAH: Ruangan Tandatangan + QR Code -->
+                <div class="mt-3 pt-2.5 border-t border-slate-300 flex items-end justify-between gap-4 text-xs">
+                    <div class="grid grid-cols-2 gap-6 flex-1">
+                        <div>
+                            <p class="text-slate-500 mb-6">Disediakan oleh:</p>
+                            <div class="border-b border-dotted border-slate-500 w-11/12 mb-1"></div>
+                            <p id="outPreparedBy" class="font-bold text-slate-800 uppercase text-[11px]">NAMA PENYEDIA LAPORAN</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-500 mb-6">Disahkan oleh:</p>
+                            <div class="border-b border-dotted border-slate-500 w-11/12 mb-1"></div>
+                            <p id="outVerifiedBy" class="font-bold text-slate-800 uppercase text-[11px]">NAMA PENGESAH / PENTADBIR</p>
+                        </div>
+                    </div>
+
+                    <!-- Kotak QR Code (Muncul bila pautan diisi) -->
+                    <div id="qrSection" class="hidden flex-shrink-0 flex items-center gap-2 bg-slate-50 border border-slate-300 p-1.5 rounded-md">
+                        <div id="qrcode" class="bg-white p-0.5"></div>
+                        <div class="max-w-[95px]">
+                            <span class="text-[9px] font-extrabold uppercase text-blue-900 block leading-tight">PAUTAN DIGITAL</span>
+                            <p id="outQrLabel" class="text-[9px] text-slate-600 leading-tight mt-0.5">Imbas kod QR untuk bahan & foto penuh.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let currentLayout = 4;
+
+        const fields = [
+            { in: 'inSchoolName', out: 'outSchoolName', default: 'NAMA SEKOLAH ANDA' },
+            { in: 'inSchoolCode', out: 'outSchoolCode', default: 'KOD SEKOLAH: XBA0000', prefix: 'KOD SEKOLAH: ' },
+            { in: 'inProgram', out: 'outProgram', default: 'TAJUK PROGRAM AKAN DIPAPARKAN DI SINI' },
+            { in: 'inDate', out: 'outDate', default: '-' },
+            { in: 'inTime', out: 'outTime', default: '-' },
+            { in: 'inVenue', out: 'outVenue', default: '-' },
+            { in: 'inOrganizer', out: 'outOrganizer', default: '-' },
+            { in: 'inTarget', out: 'outTarget', default: '-' },
+            { in: 'inObjective', out: 'outObjective', default: 'Sila masukkan objektif program di ruangan borang.' },
+            { in: 'inSummary', out: 'outSummary', default: 'Sila masukkan ringkasan pelaksanaan aktiviti dan impak program.' },
+            { in: 'inPreparedBy', out: 'outPreparedBy', default: 'NAMA PENYEDIA LAPORAN' },
+            { in: 'inVerifiedBy', out: 'outVerifiedBy', default: 'NAMA PENGESAH / PENTADBIR' },
+            { in: 'inQrLabel', out: 'outQrLabel', default: 'Imbas kod QR untuk bahan & foto penuh.' }
+        ];
+
+        // Tukar Susun Atur 4 atau 6 Gambar
+        function setPhotoLayout(count) {
+            currentLayout = count;
+            const grid = document.getElementById('photoGrid');
+            const btn4 = document.getElementById('btnLayout4');
+            const btn6 = document.getElementById('btnLayout6');
+
+            if (count === 4) {
+                grid.className = 'grid grid-cols-2 gap-2';
+                btn4.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-blue-600 text-white transition';
+                btn6.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-slate-200 text-slate-700 transition';
+                document.getElementById('inputWrap5').classList.add('hidden');
+                document.getElementById('inputWrap6').classList.add('hidden');
+                document.getElementById('photoBox5').classList.add('hidden');
+                document.getElementById('photoBox6').classList.add('hidden');
+
+                for (let i = 1; i <= 4; i++) {
+                    const box = document.getElementById(`photoBox${i}`);
+                    box.classList.remove('photo-box-6');
+                    box.classList.add('photo-box-4');
+                }
+            } else {
+                grid.className = 'grid grid-cols-3 gap-2';
+                btn6.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-blue-600 text-white transition';
+                btn4.className = 'flex-1 py-1 px-2 text-xs font-bold rounded bg-slate-200 text-slate-700 transition';
+                document.getElementById('inputWrap5').classList.remove('hidden');
+                document.getElementById('inputWrap6').classList.remove('hidden');
+                document.getElementById('photoBox5').classList.remove('hidden');
+                document.getElementById('photoBox6').classList.remove('hidden');
+
+                for (let i = 1; i <= 6; i++) {
+                    const box = document.getElementById(`photoBox${i}`);
+                    box.classList.remove('photo-box-4');
+                    box.classList.add('photo-box-6');
+                }
+            }
+            localStorage.setItem('oprSekolahLayout', count);
+        }
+
+        // Jana QR Code daripada URL
+        function generateQR() {
+            const url = document.getElementById('inQrUrl').value.trim();
+            const qrSection = document.getElementById('qrSection');
+            const qrContainer = document.getElementById('qrcode');
+            localStorage.setItem('oprSekolahQrUrl', url);
+
+            if (url !== '') {
+                qrSection.classList.remove('hidden');
+                qrContainer.innerHTML = '';
+                new QRCode(qrContainer, {
+                    text: url,
+                    width: 54,
+                    height: 54,
+                    colorDark: "#0f172a",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                qrSection.classList.add('hidden');
+                qrContainer.innerHTML = '';
+            }
+        }
+
+        // Kemas kini pratonton secara langsung & simpan dalam LocalStorage
+        function updatePreview() {
+            const savedData = {};
+            fields.forEach(item => {
+                const val = document.getElementById(item.in).value;
+                savedData[item.in] = val;
+                const outEl = document.getElementById(item.out);
+                if (val.trim() !== '') {
+                    outEl.textContent = item.prefix ? item.prefix + val : val;
+                } else {
+                    outEl.textContent = item.default;
+                }
+            });
+            localStorage.setItem('oprSekolahData', JSON.stringify(savedData));
+        }
+
+        // Tukar warna tema laporan
+        function setTheme(colorHex) {
+            document.getElementById('docHeader').style.backgroundColor = colorHex;
+            document.getElementById('programBanner').style.borderColor = colorHex;
+            localStorage.setItem('oprSekolahTheme', colorHex);
+        }
+
+        // Muat naik logo sekolah
+        function uploadLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('outLogo');
+                img.src = e.target.result;
+                document.getElementById('logoContainer').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Muat naik gambar aktiviti
+        function uploadPhoto(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const box = document.getElementById(`photoBox${index}`);
+                box.innerHTML = `<img src="${e.target.result}" alt="Gambar ${index}">`;
+                box.style.border = '1px solid #cbd5e1';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Set semula borang
+        function resetForm() {
+            if (!confirm('Adakah anda pasti mahu mengosongkan semua maklumat?')) return;
+            localStorage.removeItem('oprSekolahData');
+            localStorage.removeItem('oprSekolahQrUrl');
+            fields.forEach(item => {
+                document.getElementById(item.in).value = '';
+            });
+            document.getElementById('inQrUrl').value = '';
+            for (let i = 1; i <= 6; i++) {
+                const box = document.getElementById(`photoBox${i}`);
+                box.innerHTML = `<span class="text-xs text-slate-400">Gambar ${i}</span>`;
+                box.style.border = '1px dashed #cbd5e1';
+            }
+            document.getElementById('logoContainer').classList.add('hidden');
+            generateQR();
+            updatePreview();
+        }
+
+        // Muatkan semula data tersimpan semasa halaman dibuka
+        window.onload = function() {
+            const saved = JSON.parse(localStorage.getItem('oprSekolahData'));
+            if (saved) {
+                fields.forEach(item => {
+                    if (saved[item.in]) {
+                        document.getElementById(item.in).value = saved[item.in];
+                    }
+                });
+            }
+            const savedTheme = localStorage.getItem('oprSekolahTheme');
+            if (savedTheme) setTheme(savedTheme);
+
+            const savedLayout = localStorage.getItem('oprSekolahLayout');
+            if (savedLayout) setPhotoLayout(parseInt(savedLayout));
+
+            const savedQr = localStorage.getItem('oprSekolahQrUrl');
+            if (savedQr) {
+                document.getElementById('inQrUrl').value = savedQr;
+                generateQR();
+            }
+
+            updatePreview();
+        };
+    </script>
+</body>
+</html>
